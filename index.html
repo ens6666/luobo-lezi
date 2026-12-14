@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>萝卜乐子 V5.6.3 · 方块世界，随便玩</title>
+<meta name="description" content="萝卜乐子：一个方块风格的小游戏平台，27 款 2D / 3D 小游戏。">
+<style>
+  html,body{margin:0;height:100%;background:#141226;overflow:hidden}
+  #app{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
+  #load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#cfd6e6;font:15px/1.6 system-ui,-apple-system,"PingFang SC";background:#141226}
+  #load b{font-size:20px;color:#ffb14a;letter-spacing:1px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#ff8a3d;animation:b 1s infinite alternate}
+  @keyframes b{from{opacity:.25}to{opacity:1}}
+  .row{display:flex;gap:6px}
+</style>
+</head>
+<body>
+<div id="load">
+  <b>🥕 萝卜乐子</b>
+  <div>方块世界，随便玩 · V5.6.3</div>
+  <div class="row"><i class="dot"></i><i class="dot" style="animation-delay:.15s"></i><i class="dot" style="animation-delay:.3s"></i></div>
+</div>
+<iframe id="app" src="https://4mqqh6wh3g8r1.doubao.link/app/app_17kwq4rjw4n"
+        allow="fullscreen; autoplay; gamepad; clipboard-write"
+        allowfullscreen loading="eager" onload="document.getElementById('load').style.display='none'"></iframe>
+</body>
+</html>
