@@ -3,26 +3,72 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>萝卜乐子 V5.6.3 · 方块世界，随便玩</title>
-<meta name="description" content="萝卜乐子：一个方块风格的小游戏平台，27 款 2D / 3D 小游戏。">
+<title>萝卜乐子 V5.6.5 · 方块世界，随便玩</title>
+<meta name="description" content="萝卜乐子：方块风格的小游戏平台，27 款 2D / 3D 小游戏，点开即玩。">
 <style>
-  html,body{margin:0;height:100%;background:#141226;overflow:hidden}
-  #app{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
-  #load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#cfd6e6;font:15px/1.6 system-ui,-apple-system,"PingFang SC";background:#141226}
-  #load b{font-size:20px;color:#ffb14a;letter-spacing:1px}
-  .dot{width:8px;height:8px;border-radius:50%;background:#ff8a3d;animation:b 1s infinite alternate}
-  @keyframes b{from{opacity:.25}to{opacity:1}}
-  .row{display:flex;gap:6px}
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{
+    font:16px/1.7 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    color:#eef2fa;background:#0f1020;
+    display:flex;align-items:center;justify-content:center;padding:28px 18px;
+  }
+  .bg{position:fixed;inset:0;z-index:0;overflow:hidden}
+  .bg img{width:100%;height:100%;object-fit:cover;filter:blur(26px) brightness(.45) saturate(1.2);transform:scale(1.15)}
+  .card{
+    position:relative;z-index:1;width:100%;max-width:760px;
+    background:rgba(18,20,38,.82);border:1px solid rgba(255,255,255,.1);
+    border-radius:22px;padding:34px 30px 30px;
+    box-shadow:0 30px 80px rgba(0,0,0,.5);backdrop-filter:blur(14px);
+  }
+  .ver{display:inline-block;font-size:12px;padding:3px 10px;border-radius:999px;
+       background:rgba(255,160,60,.16);color:#ffb14a;border:1px solid rgba(255,160,60,.35);margin-left:8px;vertical-align:middle}
+  h1{margin:0 0 6px;font-size:30px;letter-spacing:1px}
+  .sub{color:#9fb0cc;margin:0 0 20px;font-size:14px}
+  .cover{width:100%;border-radius:14px;display:block;margin:0 0 20px;border:1px solid rgba(255,255,255,.1)}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+  .tag{font-size:13px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.07);color:#cbd5e8;border:1px solid rgba(255,255,255,.08)}
+  .play{
+    display:inline-flex;align-items:center;gap:10px;
+    background:linear-gradient(135deg,#ff8a3d,#ff5f2e);
+    color:#fff;text-decoration:none;font-weight:700;font-size:18px;
+    padding:15px 30px;border-radius:14px;box-shadow:0 12px 30px rgba(255,95,46,.35);
+    transition:transform .16s ease,box-shadow .16s ease;
+  }
+  .play:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(255,95,46,.45)}
+  .meta{margin-top:18px;font-size:13px;color:#8b9ab5;line-height:1.9}
+  .repo{display:flex;align-items:center;gap:10px;margin-top:16px;padding:10px 12px;
+        border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);
+        text-decoration:none;color:#cbd5e8;font-size:14px;transition:background .16s ease}
+  .repo:hover{background:rgba(255,255,255,.09)}
+  .repo img{width:34px;height:34px;border-radius:8px;display:block}
+  .repo small{display:block;font-size:12px;color:#8b9ab5;font-weight:400}
+  .sign{margin-top:16px;padding-top:12px;border-top:1px dashed rgba(255,255,255,.12);
+        font-size:12px;color:#93a2ba;display:flex;gap:14px;flex-wrap:wrap}
+  .meta a{color:#7fb6ff;text-decoration:none}
+  @media (max-width:520px){h1{font-size:24px}.card{padding:26px 20px 22px}.play{width:100%;justify-content:center}}
 </style>
 </head>
 <body>
-<div id="load">
-  <b>🥕 萝卜乐子</b>
-  <div>方块世界，随便玩 · V5.6.3</div>
-  <div class="row"><i class="dot"></i><i class="dot" style="animation-delay:.15s"></i><i class="dot" style="animation-delay:.3s"></i></div>
+<div class="bg"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/W5AabLgHoozbZ2xLbJgchIf6nOf" alt=""></div>
+<div class="card">
+  <h1>🥕 萝卜乐子<span class="ver">V5.6.5</span></h1>
+  <p class="sub">方块世界，随便玩 · 27 款 2D / 3D 小游戏 · 单文件运行</p>
+  <img class="cover" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/W5AabLgHoozbZ2xLbJgchIf6nOf" alt="游戏截图">
+  <div class="tags">
+    <span class="tag">3D 自由视角</span>
+    <span class="tag">方块迷宫 30 关</span>
+    <span class="tag">6 套皮肤</span>
+    <span class="tag">存档导入导出</span>
+    <span class="tag">手机 / 电脑都能玩</span>
+  </div>
+  <a class="play" href="https://4mqqh6wh3g8r1.doubao.link/app/app_17kwq4rjw4n" target="_blank" rel="noopener">▶ 开始游戏</a>
+  <a class="repo" href="https://github.com/ens6666/luobo-lezi" target="_blank" rel="noopener">
+    <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/It8lbCYxyoHTAvxJiQtcrJmynUg" alt="萝卜乐子">
+    <span>查看源码仓库<small>萝卜乐子 · 单文件 HTML 源码</small></span>
+  </a>
+  <p class="meta">完整单文件 HTML 在 <code>萝卜乐子 V5.6.5.html</code>，下载后双击即可离线游玩。</p>
+  <div class="sign"><span>作者：恩少</span><span>豆包 AI 生成</span></div>
 </div>
-<iframe id="app" src="https://4mqqh6wh3g8r1.doubao.link/app/app_17kwq4rjw4n"
-        allow="fullscreen; autoplay; gamepad; clipboard-write"
-        allowfullscreen loading="eager" onload="document.getElementById('load').style.display='none'"></iframe>
 </body>
 </html>
