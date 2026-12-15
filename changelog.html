@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>萝卜乐子 · 更新日志</title>
-<meta name="description" content="萝卜乐子从 V1 到 V5.6.6 的完整更新日志。">
+<meta name="description" content="萝卜乐子从 V1 到 V5.6.7 的完整更新日志。">
 <style>
   *{box-sizing:border-box}
   html,body{margin:0;min-height:100%}
@@ -51,7 +51,18 @@
   <div class="top"><a class="back" href="index.html">← 返回首页</a></div>
   <div class="card">
     <h1>🥕 萝卜乐子 · 更新日志</h1>
-    <p class="lead">从 V1 到 V5.6.6，每一次改动都记在这里。当前线上版本 V5.6.6。</p>
+    <p class="lead">从 V1 到 V5.6.7，每一次改动都记在这里。当前线上版本 V5.6.7。</p>
+
+    <section class="ver">
+      <div class="vh"><b>V5.6.7</b><time>2026-12-15</time><span class="tag">直达</span></div>
+      <ul>
+        <li>落地页那排标签里的 <em>「存档导入导出」现在可以点了</em>，点下去直接进游戏、自动打开设置，并定位到「存档转移」那一块</li>
+        <li>跳过去时目标区块会 <em>闪一下橙色高亮</em>，一眼就知道该看哪儿，不用自己往下翻</li>
+        <li>支持深链参数：<em>?to=save</em> 或 <em>#save</em> 都能直达，方便收藏或发给别人</li>
+        <li>没带参数时行为不变，打开还是首页</li>
+        <li>设置页「关于」的版本说明补上这次的深链改动</li>
+      </ul>
+    </section>
 
     <section class="ver">
       <div class="vh"><b>V5.6.6</b><time>2026-12-15</time><span class="tag">兼容性</span></div>
@@ -61,7 +72,7 @@
         <li>叠加 <em>安全区</em>（safe-area-inset-bottom），iPhone 底部横条不再压住按键</li>
         <li>按键底边距屏幕底预留约 68px，彻底解决“按键卡在底部工具条里”的问题</li>
         <li>游戏屏高度改用 <em>100dvh</em>，地址栏伸缩不再把画面顶出屏幕</li>
-        <li>手机端萝卜障碍跑的进度条从顶部状态卡下方挪到聊天框以下，不再和卡片、“5%”文字互相压住</li>
+        <li>手机端萝卜障碍跑的进度条从顶部状态卡下方挑到聊天框以下，不再和卡片、“5%”文字互相压住</li>
         <li><em>电脑端</em>：有鼠标、精度指针且宽度 ≥900px 时自动隐藏虚拟按键，回归键盘操作；触屏笔记本不受影响</li>
         <li><em>平板横屏</em>：按键贴底 40px，左右补安全区，不会被圆角或手势条吃掉</li>
         <li>顶栏、暂停页、页脚的版本号统一为 V5.6.6</li>
@@ -166,7 +177,7 @@
     <section class="ver">
       <div class="vh"><b>V1</b><span class="tag">首版</span></div>
       <ul>
-        <li>单文件小游戏平台骨架：六款游戏（萝卜障碍跑、萝卜大亨、方块雨、天际线跑酷、塔防、躲猫猫）</li>
+        <li>单文件小游戏平台骸架：六款游戏（萝卜障碍跑、萝卜大亨、方块雨、天际线跑酷、塔防、躲猫猫）</li>
         <li>乐子币经济：游玩产出与消费</li>
         <li>成就系统、皮肤系统、本地存档、房间聊天</li>
         <li>整套东西压在一个 HTML 文件里，双击就能离线玩</li>
