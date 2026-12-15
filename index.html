@@ -37,23 +37,27 @@
   }
   .play:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(255,95,46,.45)}
   .meta{margin-top:18px;font-size:13px;color:#8b9ab5;line-height:1.9}
-  .repo{display:flex;align-items:center;gap:10px;margin-top:16px;padding:10px 12px;
+  .repo-wrap{display:flex;align-items:stretch;gap:8px;margin-top:16px}
+  .repo{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:10px 12px;
         border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);
         text-decoration:none;color:#cbd5e8;font-size:14px;transition:background .16s ease}
   .repo:hover{background:rgba(255,255,255,.09)}
-  .repo img{width:34px;height:34px;border-radius:8px;display:block}
+  .repo img{width:34px;height:34px;border-radius:8px;display:block;flex:none}
   .repo small{display:block;font-size:12px;color:#8b9ab5;font-weight:400}
+  .repo-upd{flex:none;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 15px;
+            border-radius:12px;text-decoration:none;font-size:13.5px;font-weight:800;letter-spacing:.5px;white-space:nowrap;
+            color:#ffe0b0;background:rgba(255,176,32,.12);border:1px solid rgba(255,176,32,.4);
+            transition:background .16s ease,border-color .16s ease}
+  .repo-upd:hover{background:rgba(255,176,32,.2);border-color:rgba(255,176,32,.65)}
   .sign{margin:20px 0 0;padding:12px 18px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;
         letter-spacing:.5px;border:1px solid rgba(255,255,255,.16);border-radius:12px;background:rgba(255,255,255,.05)}
   .sign b{font-size:19px;font-weight:900;color:#eef2fa}
   .sign i{font-size:12.5px;font-weight:600;color:#9aa6bb;font-style:normal}
   .meta a{color:#7fb6ff;text-decoration:none}
-  .upd{margin:12px 0 0;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
-       padding:13px 18px;border-radius:14px;text-decoration:none;font-weight:800;font-size:15px;letter-spacing:.5px;
-       color:#ffe0b0;background:rgba(255,176,32,.12);border:1px solid rgba(255,176,32,.4);
-       transition:background .16s ease,border-color .16s ease}
-  .upd:hover{background:rgba(255,176,32,.2);border-color:rgba(255,176,32,.65)}
-  @media (max-width:520px){h1{font-size:24px}.card{padding:26px 20px 22px}.play{width:100%;justify-content:center}}
+  @media (max-width:520px){
+    h1{font-size:24px}.card{padding:26px 20px 22px}.play{width:100%;justify-content:center}
+    .repo-wrap{flex-direction:column}.repo-upd{padding:12px 14px}
+  }
 </style>
 </head>
 <body>
@@ -70,13 +74,15 @@
     <span class="tag">微信 / QQ 内也能玩</span>
   </div>
   <a class="play" href="https://4mqqh6wh3g8r1.doubao.link/app/app_17kwq4rjw4n" target="_blank" rel="noopener">▶ 开始游戏</a>
-  <a class="repo" href="https://github.com/ens6666/luobo-lezi" target="_blank" rel="noopener">
-    <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/It8lbCYxyoHTAvxJiQtcrJmynUg" alt="萝卜乐子">
-    <span>查看源码仓库<small>萝卜乐子 · 单文件 HTML 源码</small></span>
-  </a>
+  <div class="repo-wrap">
+    <a class="repo" href="https://github.com/ens6666/luobo-lezi" target="_blank" rel="noopener">
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/It8lbCYxyoHTAvxJiQtcrJmynUg" alt="萝卜乐子">
+      <span>查看源码仓库<small>萝卜乐子 · 单文件 HTML 源码</small></span>
+    </a>
+    <a class="repo-upd" href="changelog.html">📜 更新日志 ›</a>
+  </div>
   <p class="meta">完整单文件 HTML 在 <code>萝卜乐子 V5.6.6.html</code>，下载后双击即可离线游玩。</p>
   <div class="sign"><b>作者：恩少</b><i>是包豆AI合成罢</i></div>
-  <a class="upd" href="changelog.html">📜 前往更新日志 ›</a>
 </div>
 </body>
 </html>
