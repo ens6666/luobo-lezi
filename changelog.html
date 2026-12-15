@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>萝卜乐子 · 更新日志</title>
+<meta name="description" content="萝卜乐子从 V1 到 V5.6.6 的完整更新日志。">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{
+    font:16px/1.75 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    color:#eef2fa;background:#0f1020;padding:26px 16px 46px;
+  }
+  .bg{position:fixed;inset:0;z-index:0;overflow:hidden}
+  .bg img{width:100%;height:100%;object-fit:cover;filter:blur(28px) brightness(.4) saturate(1.2);transform:scale(1.15)}
+  .wrap{position:relative;z-index:1;max-width:760px;margin:0 auto}
+  .top{display:flex;align-items:center;gap:12px;margin:0 0 18px}
+  .back{
+    display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:#cbd5e8;text-decoration:none;
+    padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+  }
+  .back:hover{background:rgba(255,255,255,.12)}
+  .card{
+    background:rgba(18,20,38,.85);border:1px solid rgba(255,255,255,.1);
+    border-radius:22px;padding:30px 26px 26px;box-shadow:0 30px 80px rgba(0,0,0,.5);backdrop-filter:blur(14px);
+  }
+  h1{margin:0 0 6px;font-size:26px;letter-spacing:1px}
+  .lead{color:#9fb0cc;font-size:13.5px;margin:0 0 22px}
+  .ver{padding:16px 0;border-top:1px solid rgba(255,255,255,.09)}
+  .ver:first-of-type{border-top:0;padding-top:0}
+  .vh{display:flex;align-items:center;gap:10px;margin:0 0 8px;flex-wrap:wrap}
+  .vh b{font-size:17px;font-weight:900;color:#ffb14a;letter-spacing:.5px}
+  .vh time{font-size:12px;color:#8b9ab5}
+  .vh .tag{font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(255,160,60,.14);color:#ffb14a;border:1px solid rgba(255,160,60,.3)}
+  ul{margin:0;padding-left:18px}
+  li{margin:4px 0;font-size:14px;color:#cdd6e6}
+  li em{font-style:normal;color:#fff;font-weight:700}
+  .note{margin-top:18px;padding:12px 14px;border-radius:12px;background:rgba(120,140,180,.1);
+        border:1px solid rgba(120,140,180,.25);font-size:12.5px;color:#9fb0cc}
+  .sign{margin:22px 0 0;padding:12px 18px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;
+        letter-spacing:.5px;border:1px solid rgba(255,255,255,.16);border-radius:12px;background:rgba(255,255,255,.05)}
+  .sign b{font-size:19px;font-weight:900;color:#eef2fa}
+  .sign i{font-size:12.5px;font-weight:600;color:#9aa6bb;font-style:normal}
+  @media (max-width:520px){h1{font-size:22px}.card{padding:24px 18px 20px}li{font-size:13.5px}}
+</style>
+</head>
+<body>
+<div class="bg"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/W5AabLgHoozbZ2xLbJgchIf6nOf" alt=""></div>
+<div class="wrap">
+  <div class="top"><a class="back" href="index.html">← 返回首页</a></div>
+  <div class="card">
+    <h1>🥕 萝卜乐子 · 更新日志</h1>
+    <p class="lead">从 V1 到 V5.6.6，每一次改动都记在这里。当前线上版本 V5.6.6。</p>
+
+    <section class="ver">
+      <div class="vh"><b>V5.6.6</b><time>2026-12-15</time><span class="tag">兼容性</span></div>
+      <ul>
+        <li><em>微信内置浏览器适配</em>：识别 MicroMessenger，虚拟按键整体上抬 40px，窄屏手机抬 46px</li>
+        <li><em>QQ 内置浏览器适配</em>：识别 QQ/ 与 QQBrowser UA，处理方式与微信一致</li>
+        <li>叠加 <em>安全区</em>（safe-area-inset-bottom），iPhone 底部横条不再压住按键</li>
+        <li>按键底边距屏幕底预留约 68px，彻底解决“按键卡在底部工具条里”的问题</li>
+        <li>游戏屏高度改用 <em>100dvh</em>，地址栏伸缩不再把画面顶出屏幕</li>
+        <li>手机端萝卜障碍跑的进度条从顶部状态卡下方挪到聊天框以下，不再和卡片、“5%”文字互相压住</li>
+        <li><em>电脑端</em>：有鼠标、精度指针且宽度 ≥900px 时自动隐藏虚拟按键，回归键盘操作；触屏笔记本不受影响</li>
+        <li><em>平板横屏</em>：按键贴底 40px，左右补安全区，不会被圆角或手势条吃掉</li>
+        <li>顶栏、暂停页、页脚的版本号统一为 V5.6.6</li>
+        <li>设置页署名文案改为「是包豆AI合成罢」</li>
+      </ul>
+    </section>
+
+    <section class="ver">
+      <div class="vh"><b>V5.6.5</b><time>2026-12-14</time><span class="tag">修 bug + 画面</span></div>
+      <ul>
+        <li><em>修复复活后人物半透明</em>：无敌时间只赋值不递减，闪烁判定恒为真、透明度锁死在 0.4；现在 1.2 秒后正常恢复</li>
+        <li>设置页“关于”新增作者署名，独立成框、对齐右下角</li>
+        <li>3D 场景补充装饰：场地边缘护栏桩、地面石堆与草丛，按格子确定性分布</li>
+        <li>3D 跑酷两侧立起石柱，做出峡谷感</li>
+        <li>2D 统一背景增强：70 颗星 + 顶部径向光晕</li>
+        <li>打地鼠重做场景：木板地台、木纹分缝、四周栅栏、带内阴影的九个洞口</li>
+        <li>踩怪大作战加两层远山剪影 + 46 颗星</li>
+      </ul>
+    </section>
+
+    <section class="ver">
+      <div class="vh"><b>V5.6.3</b></div>
+      <ul>
+        <li>发现页按 2D / 3D 筛选时自动隐藏另一类的空区块（此前会出现“2D 游戏 0 款”）</li>
+        <li>踩怪大作战、萝卜飞行的玩家形象改用当前皮肤绘制，不再写死胡萝卜表情</li>
+        <li>踩怪出生点从屏幕最左移到中段，不再被方向键遮挡</li>
+      </ul>
+    </section>
+
+    <section class="ver">
+      <div class="vh"><b>V5.6.2</b></div>
+      <ul>
+        <li>方块迷宫墙高由 1 格加高到 2 格，无法再跳上墙顶抄近路</li>
+        <li>迷宫专用相机参数：俯角 ≥0.72、相机距离 7.2 / 7.8、视野扩大</li>
+      </ul>
+    </section>
+
+    <section class="ver">
+      <div class="vh"><b>V5.6.1</b></div>
+      <ul>
+        <li>修复 3D 场景穿模与地面焦痕</li>
+        <li>方块迷宫重做成真正的迷宫，共 30 关</li>
+        <li>3D 视角改为平滑跟随</li>
+      </ul>
+    </section>
+
+    <section class="ver">
+      <div class="vh"><b>V5.6</b><span class="tag">大版本</span></div>
+      <ul>
+        <li>游戏数量从 <em>7 款扩到 27 款</em>，新增接接乐、方块弹球、贪吃萝卜、记忆翻牌、打地鼠、萝卜飞行、光束躲避、无人机配送、萝卜乒乓、踩怪大作战</li>
+        <li>新增 10 款 3D：3D 跑酷、金币猎人、岩浆上涌、方块迷宫、弹簧塔、怪物追逐、推箱子、螺旋塔、落石区、绕圈竞速</li>
+        <li>20 张游戏封面 + 5 张宣传海报</li>
+        <li>全部 3D 游戏改为自由视角</li>
+        <li>触屏按键按玩法自动显示 / 隐藏，不需要按键的玩法不再显示虚拟键</li>
+      </ul>
+    </section>
+
+    <section class="ver">
+      <div class="vh"><b>V3.2</b></div>
+      <ul>
+        <li>3D 方块世界内容扩充，自然灾害事件与地形逻辑增加</li>
+        <li>修复失败后返回停在空白详情页的问题</li>
+      </ul>
+    </section>
+
+    <section class="ver">
+      <div class="vh"><b>V3.0</b></div>
+      <ul>
+        <li>界面细节与设置项整理</li>
+      </ul>
+    </section>
+
+    <section class="ver">
+      <div class="vh"><b>V2.6</b></div>
+      <ul>
+        <li>新增 3D 方块世界「自然灾害生存」，游戏数 6 → 7</li>
+        <li>首次引入真 3D 渲染管线（投影、面剔除、深度排序）</li>
+      </ul>
+    </section>
+
+    <section class="ver">
+      <div class="vh"><b>V2.5</b><span class="tag">实验分支</span></div>
+      <ul>
+        <li>设置面板两套交互方案并行试验（“双设置”“菜单版”两个分支），最终合并回一套</li>
+      </ul>
+    </section>
+
+    <section class="ver">
+      <div class="vh"><b>V2.4</b></div>
+      <ul>
+        <li>成就提示与聊天气泡文案调整</li>
+      </ul>
+    </section>
+
+    <section class="ver">
+      <div class="vh"><b>V2</b></div>
+      <ul>
+        <li>细节修复与文案统一</li>
+      </ul>
+    </section>
+
+    <section class="ver">
+      <div class="vh"><b>V1</b><span class="tag">首版</span></div>
+      <ul>
+        <li>单文件小游戏平台骨架：六款游戏（萝卜障碍跑、萝卜大亨、方块雨、天际线跑酷、塔防、躲猫猫）</li>
+        <li>乐子币经济：游玩产出与消费</li>
+        <li>成就系统、皮肤系统、本地存档、房间聊天</li>
+        <li>整套东西压在一个 HTML 文件里，双击就能离线玩</li>
+      </ul>
+    </section>
+
+    <div class="note">V3.2 到 V5.6 之间的中间版本没有单独留档，改动已并入 V5.6。更早的实验分支（V2.5 双设置 / 菜单版）仅作记录。</div>
+
+    <div class="sign"><b>作者：恩少</b><i>是包豆AI合成罢</i></div>
+  </div>
+</div>
+</body>
+</html>
