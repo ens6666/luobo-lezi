@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>萝卜乐子 · 方块世界，随便造</title>
-<meta name="description" content="萝卜乐子 V6.1.2：一个方块风格的小游戏平台，27 款游戏每款 30 关，每一关都长得不一样，一套形象、一个钱包。">
+<meta name="description" content="萝卜乐子 V6.1.3：一个方块风格的小游戏平台，27 款游戏每款 30 关，每一关都长得不一样，一套形象、一个钱包。">
 <link rel="icon" type="image/png" href="assets/img01-v2.png">
 <link rel="apple-touch-icon" href="assets/img02-v2.png">
 <style>
@@ -927,6 +927,28 @@ a{color:inherit;text-decoration:none}
   .hud-badge .b:nth-child(2){display:none}
 }
 </style>
+<script>
+/* V6.1.3：从旧豆包地址搬存档过来。旧页面会把存档塞在 #save= 里跳过来，这里先落盘再启动游戏。 */
+(function(){
+  var m = location.hash.match(/[#&]save=([^&]+)/);
+  if(!m) return;
+  try{
+    var b64 = decodeURIComponent(m[1]).replace(/-/g,"+").replace(/_/g,"/");
+    var bin = atob(b64), bytes = new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+    var txt = new TextDecoder("utf-8").decode(bytes);
+    if(txt.charAt(0) === "{"){
+      try{
+        var old = localStorage.getItem("luobo_lezi_save_v2");
+        if(old && old !== txt) localStorage.setItem("luobo_lezi_save_v2.bak", old);
+      }catch(e){}
+      localStorage.setItem("luobo_lezi_save_v2", txt);
+      history.replaceState(null, "", location.pathname + location.search);
+      window.__saveCarried = true;
+    }
+  }catch(e){}
+})();
+</script>
 </head>
 <body>
 
@@ -934,7 +956,7 @@ a{color:inherit;text-decoration:none}
 <header class="topbar">
   <div class="logo" id="logoBtn">
     <div class="logo-mark"><img src="assets/img01-v2.png" alt="萝卜乐子图标"></div>
-    <div class="logo-text">萝卜<span class="accent">乐子</span><span class="ver-pill">V6.1.2</span></div>
+    <div class="logo-text">萝卜<span class="accent">乐子</span><span class="ver-pill">V6.1.3</span></div>
   </div>
   <nav class="topnav">
     <button class="on" data-nav="home">首页</button>
@@ -1277,13 +1299,13 @@ a{color:inherit;text-decoration:none}
         <div class="about-card">
           <img class="about-icon" src="assets/img01-v2.png" alt="萝卜乐子应用图标">
           <div>
-            <div class="about-name">萝卜乐子<span class="v">V6.1.2</span></div>
+            <div class="about-name">萝卜乐子<span class="v">V6.1.3</span></div>
             <div class="about-desc">方块世界，随便造<br>单文件小游戏平台 · 27 款游戏 · 2D / 3D 双分类 · 一套形象 · 一个钱包</div>
           </div>
         </div>
         <div style="font-size:12px;color:#6b7280;line-height:1.8;margin-top:12px;border-top:1px solid var(--line);padding-top:10px">
           所有数据只保存在你的浏览器里，换设备或清缓存就会丢。<br>
-          当前版本 V6.1.2 · 整个游戏已经搬进 GitHub：29 张封面和图标从豆包图床下载进仓库的 assets 文件夹，字体也不再从网上取，全部改成本地文件。一个网址打开就能玩，不再往豆包跳，也不再依赖豆包的任何服务。
+          当前版本 V6.1.3 · 整个游戏在 GitHub 上：图片、字体都在仓库里，一个网址打开就玩，不碰豆包。从旧豆包地址过来的存档会自动搬过来，不需要手动导出。
 另有 30 关关卡化、作弊码 666888 与一次性后悔、回车键过关等此前改动。</div>
         <div class="sign-row">
           <span class="sign-a">作者：恩少</span>
@@ -1356,7 +1378,7 @@ a{color:inherit;text-decoration:none}
     <div class="pause-menu hidden" id="pauseMenu">
       <div class="pause-card">
         <h3 id="pauseTitle">菜单</h3>
-        <p id="pauseSub">V6.1.2 · 继续、设置、退出都在这里</p>
+        <p id="pauseSub">V6.1.3 · 继续、设置、退出都在这里</p>
         <div class="gset">
           <div class="grow"><span>游戏音效</span><button class="gsw on" id="pauseSfx">开</button></div>
           <div class="grow"><span>屏幕震动</span><button class="gsw on" id="pauseShake">开</button></div>
@@ -1401,7 +1423,7 @@ a{color:inherit;text-decoration:none}
 <script>
 "use strict";
 /* =======================================================================
-   萝卜乐子 V6.1.2 — 单文件游戏平台
+   萝卜乐子 V6.1.3 — 单文件游戏平台
    1 数据与工具 · 2 角色绘制 · 3 平台 UI · 4 游戏外壳
    5 障碍跑 · 6 方块雨 · 7 大亨 · 8 天际线 · 9 塔防 · 10 躲猫猫
    ======================================================================= */
@@ -1686,6 +1708,13 @@ try{
   }
 }catch(e){}
 function persist(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify(save)); }catch(e){} }
+/* V6.1.3：存档搬运完成后提示一次 */
+if(window.__saveCarried){
+  setTimeout(function(){
+    try{ toast("存档已从旧地址搬过来：🥕 " + fmt(save.wallet) + " 乐子币，进度都在"); }catch(e){}
+  }, 900);
+}
+
 
 /* ---------- 等级 ---------- */
 function levelInfo(){
