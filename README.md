@@ -1,10 +1,10 @@
-# 🥕 萝卜乐子 · V6.1.2
+# 🥕 萝卜乐子 · V6.1.3
 
 **方块世界，随便造** —— 27 款 2D / 3D 小游戏，全部塞进一个 HTML 文件，双击就能玩。
 
-[▶ 开始游戏](https://ens6666.github.io/luobo-lezi/)　·　[📥 存档导入导出](https://ens6666.github.io/luobo-lezi/?to=save)　·　[🎮 作弊码](https://ens6666.github.io/luobo-lezi/?to=cheat)　·　[📜 更新日志（网页版）](https://ens6666.github.io/changelog.html)　·　[🏠 项目主页](https://ens6666.github.io/)
+[▶ 开始游戏](https://4mqqh6wh3g8r1.doubao.link/app/app_17kwq4rjw4n)　·　[📥 存档导入导出](https://4mqqh6wh3g8r1.doubao.link/app/app_17kwq4rjw4n?to=save)　·　[🎮 作弊码](https://4mqqh6wh3g8r1.doubao.link/app/app_17kwq4rjw4n?to=cheat)　·　[📜 更新日志（网页版）](https://ens6666.github.io/changelog.html)　·　[🏠 项目主页](https://ens6666.github.io/)
 
-当前版本 **V6.1.2**（已上线）　|　游戏数量 **27 款**　|　关卡 **每款 30 关**　|　运行方式 **单文件 HTML，离线可玩**
+当前版本 **V6.1.3**（已上线）　|　游戏数量 **27 款**　|　关卡 **每款 30 关**　|　运行方式 **单文件 HTML，离线可玩**
 
 ---
 
@@ -26,6 +26,12 @@
 ---
 
 ## 更新日志
+
+### V6.1.3 · 2026-12-18（存档自动搬家）
+
+- 旧豆包地址打开后显示 2 秒加载页，随后自动带着存档跳进 GitHub 首页。
+- 存档跨域搬运：旧地址读浏览器里的进度、乐子币、形象，通过链接带过去，落地自动写入，原数据先备份。
+- GitHub 首页加约两秒进场过渡（图标 + 进度条），首屏不白屏。
 
 ### V6.1.2 · 2026-12-18（搬进 GitHub）
 
