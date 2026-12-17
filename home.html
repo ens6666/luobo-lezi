@@ -65,23 +65,55 @@
 </style>
 </head>
 <body>
-<div class="bg"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/W5AabLgHoozbZ2xLbJgchIf6nOf" alt=""></div>
+<div id="bootSplash" style="position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(120% 90% at 50% 0%%,#252a3a,#12141c 62%%);color:#e8eaf0;font-family:'PingFang SC','Microsoft YaHei',system-ui,sans-serif;transition:opacity .45s ease">
+  <img src="assets/img01-v2.png" alt="" style="width:82px;height:82px;border-radius:22px;box-shadow:0 14px 34px rgba(0,0,0,.5)">
+  <div style="font-size:17px;font-weight:700;letter-spacing:.05em">萝卜乐子</div>
+  <div style="width:132px;height:4px;border-radius:99px;background:rgba(255,255,255,.13);overflow:hidden">
+    <div id="bootBar" style="width:6%%;height:100%%;border-radius:99px;background:linear-gradient(90deg,#ff8a3d,#f5570b)"></div>
+  </div>
+  <div id="bootTxt" style="font-size:12px;color:#8d95a6">正在加载…</div>
+</div>
+<script>
+(function(){
+  var sp=document.getElementById("bootSplash"), bar=document.getElementById("bootBar"), tx=document.getElementById("bootTxt");
+  if(!sp) return;
+  var from = (window.__bootP && window.__bootP>0 && window.__bootP<100) ? window.__bootP : 4;
+  var t0 = performance.now(), DUR = 2000, done = false;
+  bar.style.transition = "none"; bar.style.width = from + "%";
+  (function tick(now){
+    if(done) return;
+    var k = Math.min(1, (now - t0) / DUR);
+    bar.style.width = (from + (96 - from) * k).toFixed(1) + "%";
+    if(k < 1) requestAnimationFrame(tick);
+  })(t0);
+  function finish(){
+    if(done) return; done = true;
+    bar.style.transition = "width .22s ease"; bar.style.width = "100%";
+    tx.textContent = "马上开始";
+    setTimeout(function(){ sp.style.opacity="0"; setTimeout(function(){ sp.remove(); }, 460); }, 300);
+  }
+  setTimeout(finish, DUR + 60);
+  setTimeout(function(){ if(sp.parentNode) finish(); }, DUR + 1600);
+})();
+</script>
+
+<div class="bg"><img src="assets/img04-v2.jpg" alt=""></div>
 <div class="card">
   <h1>🥕 萝卜乐子<span class="ver">V6.1.1</span></h1>
   <p class="sub">方块世界，随便造 · 27 款 2D / 3D 小游戏 · 单文件运行</p>
-  <img class="cover" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/W5AabLgHoozbZ2xLbJgchIf6nOf" alt="游戏截图">
+  <img class="cover" src="assets/img04-v2.jpg" alt="游戏截图">
   <div class="tags">
     <span class="tag">3D 自由视角</span>
     <span class="tag">27 款 · 每款 30 关</span>
     <span class="tag">6 套皮肤</span>
-    <a class="tag-link" href="https://4mqqh6wh3g8r1.doubao.link/app/app_17kwq4rjw4n?to=save" target="_blank" rel="noopener">📥 存档导入导出 ›</a>
-    <a class="tag-link" href="https://4mqqh6wh3g8r1.doubao.link/app/app_17kwq4rjw4n?to=cheat" target="_blank" rel="noopener">🎮 作弊码 ›</a>
+    <a class="tag-link" href="https://ens6666.github.io/luobo-lezi/" target="_blank" rel="noopener">📥 存档导入导出 ›</a>
+    <a class="tag-link" href="https://ens6666.github.io/luobo-lezi/" target="_blank" rel="noopener">🎮 作弊码 ›</a>
     <span class="tag">微信 / QQ 内也能玩</span>
   </div>
-  <a class="play" href="https://4mqqh6wh3g8r1.doubao.link/app/app_17kwq4rjw4n" target="_blank" rel="noopener">▶ 开始游戏</a>
+  <a class="play" href="https://ens6666.github.io/luobo-lezi/" target="_blank" rel="noopener">▶ 开始游戏</a>
   <div class="repo-wrap">
     <a class="repo" href="https://github.com/ens6666/luobo-lezi" target="_blank" rel="noopener">
-      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/It8lbCYxyoHTAvxJiQtcrJmynUg" alt="萝卜乐子">
+      <img src="assets/img01-v2.png" alt="萝卜乐子">
       <span>查看源码仓库<small>萝卜乐子 · 单文件 HTML 源码</small></span>
     </a>
     <a class="repo-upd" href="changelog.html">📜 更新日志 ›</a>
