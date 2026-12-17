@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>萝卜乐子 · 更新日志</title>
-<meta name="description" content="萝卜乐子从 V1 到 V6.0.7 的完整更新日志。">
+<meta name="description" content="萝卜乐子从 V1 到 V6.1.2 的完整更新日志。">
 <style>
   *{box-sizing:border-box}
   html,body{margin:0;min-height:100%}
@@ -51,7 +51,34 @@
   <div class="top"><a class="back" href="index.html">← 返回首页</a></div>
   <div class="card">
     <h1>🥕 萝卜乐子 · 更新日志</h1>
-    <p class="lead">从 V1 到 V6.0.7，每一次改动都记在这里。线上现在就是 V6.0.7。</p>
+    <p class="lead">从 V1 到 V6.1.2，每一次改动都记在这里。线上现在就是 V6.1.2。</p>
+
+    <section class="ver">
+      <div class="vh"><b>V6.1.2</b><time>2026-12-18</time><span class="tag">搬家</span></div>
+      <ul>
+        <li>整个游戏搬进 GitHub：<em>29 张封面和图标</em>从豆包图床下载进仓库的 assets 文件夹，代码里换成相对路径，不再从豆包取图</li>
+        <li>字体也不再从网上取，直接用设备自带的（苹果是苹方、Windows 是微软雅黑），页面不再有任何外部依赖</li>
+        <li>一个网址打开就能玩，不跳豆包、不需要登录、断网也能玩；存档照旧存在浏览器里</li>
+      </ul>
+    </section>
+
+    <section class="ver">
+      <div class="vh"><b>V6.1.1</b><time>2026-12-18</time><span class="tag">新功能</span></div>
+      <ul>
+        <li>结算页支持<em>回车键（Enter）</em>：不管是「进入下一关」还是「再试这一关」，按一下就直接走，不用再点按钮</li>
+        <li>暂停菜单按回车等于点「继续游戏」；正在聊天、改名、导入存档的时候不抢回车，交给输入框</li>
+        <li>电脑、笔记本、iPad 外接键盘、安卓平板带键盘都适用；没键盘照旧点按钮</li>
+      </ul>
+    </section>
+
+    <section class="ver">
+      <div class="vh"><b>V6.1</b><time>2026-12-17</time><span class="tag">修复已知 bug</span></div>
+      <ul>
+        <li>27 款游戏全部过了一遍：3D 那十款以前掉下去、被怪物抓住也会判成过关，还会把下一关解锁；现在失败就是失败，关卡数不动</li>
+        <li>星级统一：不再每款游戏一套标准，都按离本关目标差多少算；没达标就是 0 星，失败页也不再显示三个空星</li>
+        <li>几处关卡目标改了：立方体扛灾害前 6 关全是 1 轮、永远升不到 6 轮，改成 30 关平摊；障碍跑的目标米数换成实测值，<em>第 30 关从 4090 米纠正到 6394 米</em>；塔防、配牌、找萝卜、乒乓、立方体、障碍跑这类成绩顶在目标上的玩法，星级按局内表现给</li>
+      </ul>
+    </section>
 
     <section class="ver">
       <div class="vh"><b>V6.0.7</b><time>2026-12-16</time><span class="tag">修复已知 bug</span></div>
