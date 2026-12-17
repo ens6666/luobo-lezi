@@ -2,7 +2,7 @@
 
 **方块世界，随便造** —— 27 款 2D / 3D 小游戏，全部塞进一个 HTML 文件，双击就能玩。
 
-[▶ 开始游戏](https://ens6666.github.io/luobo-lezi/)　·　[📥 存档导入导出](https://ens6666.github.io/luobo-lezi/?to=save)　·　[🎮 作弊码](https://ens6666.github.io/luobo-lezi/?to=cheat)　·　[📜 更新日志（网页版）](https://ens6666.github.io/luobo-lezi/changelog.html)　·　[🏠 项目主页](https://ens6666.github.io/)
+[▶ 开始游戏](https://ens6666.github.io/luobo-lezi/)　·　[📥 存档导入导出](https://ens6666.github.io/luobo-lezi/?to=save)　·　[🎮 作弊码](https://ens6666.github.io/luobo-lezi/?to=cheat)　·　[📜 更新日志（网页版）](https://ens6666.github.io/luobo-lezi/changelog.html)　·　[🏠 项目主页](https://github.com/ens6666/luobo-lezi)
 
 当前版本 **V6.1.3**（已上线）　|　游戏数量 **27 款**　|　关卡 **每款 30 关**　|　运行方式 **单文件 HTML，离线可玩**
 
