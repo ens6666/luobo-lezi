@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>萝卜乐子 · 方块世界，随便造</title>
 <meta name="description" content="萝卜乐子 V6.1.2：一个方块风格的小游戏平台，27 款游戏每款 30 关，每一关都长得不一样，一套形象、一个钱包。">
-<link rel="icon" type="image/png" href="assets/img01.png">
-<link rel="apple-touch-icon" href="assets/img02.png">
+<link rel="icon" type="image/png" href="assets/img01-v2.png">
+<link rel="apple-touch-icon" href="assets/img02-v2.png">
 <style>
 :root{
   --brand:#ff6a00;
@@ -933,7 +933,7 @@ a{color:inherit;text-decoration:none}
 <!-- ==================== 顶栏 ==================== -->
 <header class="topbar">
   <div class="logo" id="logoBtn">
-    <div class="logo-mark"><img src="assets/img01.png" alt="萝卜乐子图标"></div>
+    <div class="logo-mark"><img src="assets/img01-v2.png" alt="萝卜乐子图标"></div>
     <div class="logo-text">萝卜<span class="accent">乐子</span><span class="ver-pill">V6.1.2</span></div>
   </div>
   <nav class="topnav">
@@ -984,7 +984,7 @@ a{color:inherit;text-decoration:none}
       <div class="hero-wrap" id="heroWrap">
         <div class="hero-track" id="heroTrack">
           <div class="hero">
-            <img src="assets/img03.jpg" alt="萝卜障碍跑">
+            <img src="assets/img03-v2.jpg" alt="萝卜障碍跑">
             <div class="hero-in">
               <div class="hero-tag">🔥 本周精选 · 官方推荐</div>
               <h1>在方块世界里，<br>做点<em>萝卜乐子</em></h1>
@@ -996,7 +996,7 @@ a{color:inherit;text-decoration:none}
             </div>
           </div>
           <div class="hero">
-            <img src="assets/img04.jpg" alt="自然灾害生存 3D">
+            <img src="assets/img04-v2.jpg" alt="自然灾害生存 3D">
             <div class="hero-in">
               <div class="hero-tag">🌪️ 全新 3D · 独家首发</div>
               <h1>陨石、洪水、龙卷风，<br><em>活到最后</em></h1>
@@ -1008,7 +1008,7 @@ a{color:inherit;text-decoration:none}
             </div>
           </div>
           <div class="hero">
-            <img src="assets/img05.jpg" alt="萝卜跑酷：天际线">
+            <img src="assets/img05-v2.jpg" alt="萝卜跑酷：天际线">
             <div class="hero-in">
               <div class="hero-tag">🏙️ 2D 跑酷 · 越跑越快</div>
               <h1>楼顶在脚下，<br><em>风在耳边</em></h1>
@@ -1020,7 +1020,7 @@ a{color:inherit;text-decoration:none}
             </div>
           </div>
           <div class="hero">
-            <img src="assets/img06.jpg" alt="萝卜大亨">
+            <img src="assets/img06-v2.jpg" alt="萝卜大亨">
             <div class="hero-in">
               <div class="hero-tag">🏭 2D 经营 · 越滚越大</div>
               <h1>从一根萝卜，<br>到<em>一座工厂</em></h1>
@@ -1032,7 +1032,7 @@ a{color:inherit;text-decoration:none}
             </div>
           </div>
           <div class="hero">
-            <img src="assets/img07.jpg" alt="萝卜躲猫猫">
+            <img src="assets/img07-v2.jpg" alt="萝卜躲猫猫">
             <div class="hero-in">
               <div class="hero-tag">👀 2D 观察 · 眼睛要尖</div>
               <h1>一片萝卜里，<br>只有一根<em>不一样</em></h1>
@@ -1275,7 +1275,7 @@ a{color:inherit;text-decoration:none}
       <div class="set-head"><span class="bar"></span><h3>关于</h3></div>
       <div class="set-panel">
         <div class="about-card">
-          <img class="about-icon" src="assets/img01.png" alt="萝卜乐子应用图标">
+          <img class="about-icon" src="assets/img01-v2.png" alt="萝卜乐子应用图标">
           <div>
             <div class="about-name">萝卜乐子<span class="v">V6.1.2</span></div>
             <div class="about-desc">方块世界，随便造<br>单文件小游戏平台 · 27 款游戏 · 2D / 3D 双分类 · 一套形象 · 一个钱包</div>
@@ -1407,13 +1407,13 @@ a{color:inherit;text-decoration:none}
    ======================================================================= */
 /* ======================= 1. 数据与工具 ======================= */
 const IMG = {
-  obby:   "assets/img03.jpg",
-  tycoon: "assets/img06.jpg",
-  dodge:  "assets/img08.jpg",
-  runner: "assets/img05.jpg",
-  tower:  "assets/img09.jpg",
-  hide:   "assets/img07.jpg",
-  cube3d: "assets/img04.jpg"
+  obby:   "assets/img03-v2.jpg",
+  tycoon: "assets/img06-v2.jpg",
+  dodge:  "assets/img08-v2.jpg",
+  runner: "assets/img05-v2.jpg",
+  tower:  "assets/img09-v2.jpg",
+  hide:   "assets/img07-v2.jpg",
+  cube3d: "assets/img04-v2.jpg"
 };
 
 const GAMES = [
@@ -1460,121 +1460,121 @@ const GAMES = [
     tips:["看清每一根萝卜的叶子、眼睛、配色","点对了加分，点错了要扣时间","在倒计时结束前找齐 12 根","找不到就眯起眼睛慢慢扫"]
   },
   {
-    id:"catch", thumb:"assets/img10.jpg", name:"萝卜接接乐", creator:"篮子工坊", grad:"linear-gradient(135deg,#1f4037,#7ee8a2)", emoji:"🧺",
+    id:"catch", thumb:"assets/img10-v2.jpg", name:"萝卜接接乐", creator:"篮子工坊", grad:"linear-gradient(135deg,#1f4037,#7ee8a2)", emoji:"🧺",
     players:4.6, rating:94, tag:"休闲", playable:true,
     desc:"天上掉萝卜、掉金币，也掉炸弹。左右移动篮子，能接多少接多少，别让炸弹把篮子炸翻。",
     tips:["← → 或 A / D 移动篮子","萝卜 +1 分，金币 +3 分并且叠连击","接到炸弹掉一颗心","60 秒结束，按分数评星"]
   },
   {
-    id:"brick", thumb:"assets/img11.jpg", name:"方块弹球", creator:"反弹实验室", grad:"linear-gradient(135deg,#141e30,#4a6fa5)", emoji:"🧱",
+    id:"brick", thumb:"assets/img11-v2.jpg", name:"方块弹球", creator:"反弹实验室", grad:"linear-gradient(135deg,#141e30,#4a6fa5)", emoji:"🧱",
     players:5.2, rating:93, tag:"休闲", playable:true,
     desc:"一块挡板，一颗弹球，一整面砖墙。球打到哪块碎哪块，别让它掉下去。",
     tips:["← → 移动挡板，空格发球","挡板边缘能把球打斜","球掉下去少一颗心","砖块全碎算通关"]
   },
   {
-    id:"snake", thumb:"assets/img12.jpg", name:"贪吃萝卜", creator:"条状生物", grad:"linear-gradient(135deg,#0b3d2e,#4ad991)", emoji:"🐍",
+    id:"snake", thumb:"assets/img12-v2.jpg", name:"贪吃萝卜", creator:"条状生物", grad:"linear-gradient(135deg,#0b3d2e,#4ad991)", emoji:"🐍",
     players:6.1, rating:95, tag:"益智", playable:true,
     desc:"一根越吃越长的萝卜蛇。吃萝卜变长，撞墙或咬到自己就结束。",
     tips:["方向键控制上下左右","不能直接掉头","吃得越多身子越长","撞墙或自咬就结束"]
   },
   {
-    id:"mem", thumb:"assets/img13.jpg", name:"记忆翻牌", creator:"脑力社", grad:"linear-gradient(135deg,#2b1055,#7b5ea7)", emoji:"🃏",
+    id:"mem", thumb:"assets/img13-v2.jpg", name:"记忆翻牌", creator:"脑力社", grad:"linear-gradient(135deg,#2b1055,#7b5ea7)", emoji:"🃏",
     players:3.8, rating:91, tag:"益智", playable:true,
     desc:"十六张牌，八对图案。翻开两张，一样就消掉，不一样就记住位置。",
     tips:["点卡片翻开","两张相同就配对成功","翻牌次数越少评分越高","75 秒内配完八对"]
   },
   {
-    id:"mole", thumb:"assets/img14.jpg", name:"打地鼠", creator:"锤子铺", grad:"linear-gradient(135deg,#3a2410,#c98b47)", emoji:"🔨",
+    id:"mole", thumb:"assets/img14-v2.jpg", name:"打地鼠", creator:"锤子铺", grad:"linear-gradient(135deg,#3a2410,#c98b47)", emoji:"🔨",
     players:5.7, rating:93, tag:"休闲", playable:true,
     desc:"九块地里轮流冒萝卜，看准了点下去。混在里面的炸弹别碰，漏掉萝卜要掉心。",
     tips:["点冒出来的萝卜得分","炸弹点了要扣分扣心","漏掉萝卜也掉心","50 秒，手快就是高分"]
   },
   {
-    id:"flap", thumb:"assets/img15.jpg", name:"萝卜飞行", creator:"风洞工作室", grad:"linear-gradient(135deg,#6fc2f0,#cdeeff)", emoji:"🪶",
+    id:"flap", thumb:"assets/img15-v2.jpg", name:"萝卜飞行", creator:"风洞工作室", grad:"linear-gradient(135deg,#6fc2f0,#cdeeff)", emoji:"🪶",
     players:7.3, rating:96, tag:"跑酷", playable:true,
     desc:"一根会飞的萝卜，穿过一根根管道。按一下扇一下翅膀，飞太高飞太低都要撞。",
     tips:["空格或点屏幕扇翅膀","穿过一组管道 +1 分","撞管道、撞地、飞出顶部都结束","节奏稳住就能飞很远"]
   },
   {
-    id:"beam", thumb:"assets/img16.jpg", name:"光束躲避", creator:"旋转机关", grad:"linear-gradient(135deg,#0b0f24,#ff5a78)", emoji:"⚡",
+    id:"beam", thumb:"assets/img16-v2.jpg", name:"光束躲避", creator:"旋转机关", grad:"linear-gradient(135deg,#0b0f24,#ff5a78)", emoji:"⚡",
     players:4.1, rating:92, tag:"生存", playable:true,
     desc:"中间一台旋转的光束机，四条红色光柱一圈圈扫。在圆盘里走位，撑满 60 秒。",
     tips:["方向键在圆盘里移动","别碰到红色光柱","碰一次少一颗心，短暂无敌","撑满 60 秒通关"]
   },
   {
-    id:"drone", thumb:"assets/img17.jpg", name:"无人机配送", creator:"外卖飞行队", grad:"linear-gradient(135deg,#0e2233,#4aa8e8)", emoji:"🚁",
+    id:"drone", thumb:"assets/img17-v2.jpg", name:"无人机配送", creator:"外卖飞行队", grad:"linear-gradient(135deg,#0e2233,#4aa8e8)", emoji:"🚁",
     players:3.5, rating:90, tag:"休闲", playable:true,
     desc:"开着无人机按顺序送三个包裹，路上有来回移动的风墙，撞一下扣时间。",
     tips:["方向键八向飞行","按黄圈顺序送货","风墙挡路，撞了扣 3 秒","70 秒内送完三单"]
   },
   {
-    id:"pong", thumb:"assets/img18.jpg", name:"萝卜乒乓", creator:"街机厅", grad:"linear-gradient(135deg,#0c1a12,#4ad991)", emoji:"🏓",
+    id:"pong", thumb:"assets/img18-v2.jpg", name:"萝卜乒乓", creator:"街机厅", grad:"linear-gradient(135deg,#0c1a12,#4ad991)", emoji:"🏓",
     players:4.9, rating:92, tag:"派对", playable:true,
     desc:"一边挡板对你，一边挡板对电脑。先拿到 7 分的人赢，球速会越来越快。",
     tips:["↑ ↓ 或 W / S 移动挡板","挡板边角能打出斜球","球出界对方得分","先到 7 分获胜"]
   },
   {
-    id:"stomp", thumb:"assets/img19.jpg", name:"踩怪大作战", creator:"蘑菇农场", grad:"linear-gradient(135deg,#1b2a4a,#a06ad6)", emoji:"🍄",
+    id:"stomp", thumb:"assets/img19-v2.jpg", name:"踩怪大作战", creator:"蘑菇农场", grad:"linear-gradient(135deg,#1b2a4a,#a06ad6)", emoji:"🍄",
     players:4.3, rating:91, tag:"派对", playable:true,
     desc:"四层小平台，蘑菇怪在上面来回走。从上面踩下去就消灭它，正面撞上就掉心。",
     tips:["← → 移动，空格跳","从上方落下踩怪","正面碰到怪掉一颗心","五只全踩掉通关"]
   },
   {
-    id:"vxrun", thumb:"assets/img20.jpg", name:"3D 跑酷", creator:"萝卜乐子 3D 实验室", grad:"linear-gradient(135deg,#1b3a2a,#7ee787)", emoji:"🏃",
+    id:"vxrun", thumb:"assets/img20-v2.jpg", name:"3D 跑酷", creator:"萝卜乐子 3D 实验室", grad:"linear-gradient(135deg,#1b3a2a,#7ee787)", emoji:"🏃",
     players:6.8, rating:94, tag:"跑酷", playable:true, is3d:true, hot:true,
     desc:"一条悬在海上的方块跑道，中间有缺口。跳过去，一路跑到终点平台。",
     tips:["WASD / 方向键移动，空格跳","缺口掉下去会回起点并扣心","75 秒内跑到终点平台","跑的时候盯着下一块方块"]
   },
   {
-    id:"vxcoin", thumb:"assets/img21.jpg", name:"金币猎人", creator:"萝卜乐子 3D 实验室", grad:"linear-gradient(135deg,#4a3b00,#ffd166)", emoji:"🪙",
+    id:"vxcoin", thumb:"assets/img21-v2.jpg", name:"金币猎人", creator:"萝卜乐子 3D 实验室", grad:"linear-gradient(135deg,#4a3b00,#ffd166)", emoji:"🪙",
     players:5.9, rating:93, tag:"休闲", playable:true, is3d:true,
     desc:"一座方块小岛，十二枚金币散在平台和高台上。45 秒内全部收下。",
     tips:["走近金币自动收集","高台上的要跳上去","45 秒内收满 12 枚","盯着右上角计数"]
   },
   {
-    id:"vxlava", thumb:"assets/img22.jpg", name:"岩浆上涌", creator:"萝卜乐子 3D 实验室", grad:"linear-gradient(135deg,#2b0a0a,#ff6b35)", emoji:"🌋",
+    id:"vxlava", thumb:"assets/img22-v2.jpg", name:"岩浆上涌", creator:"萝卜乐子 3D 实验室", grad:"linear-gradient(135deg,#2b0a0a,#ff6b35)", emoji:"🌋",
     players:5.4, rating:92, tag:"生存", playable:true, is3d:true,
     desc:"房间里的岩浆一直在往上涨，你得一层层往高处爬，撑到岩浆停下。",
     tips:["岩浆每秒都在涨","往上爬到高台最安全","泡在岩浆里会一直掉心","撑满 45 秒算活下来"]
   },
   {
-    id:"vxmaze", thumb:"assets/img23.jpg", name:"方块迷宫", creator:"萝卜乐子 3D 实验室", grad:"linear-gradient(135deg,#1b2a4a,#6f9bd1)", emoji:"🧭",
+    id:"vxmaze", thumb:"assets/img23-v2.jpg", name:"方块迷宫", creator:"萝卜乐子 3D 实验室", grad:"linear-gradient(135deg,#1b2a4a,#6f9bd1)", emoji:"🧭",
     players:4.7, rating:90, tag:"益智", playable:true, is3d:true,
     desc:"一堵堵方块墙围出来的迷宫，出口在正中间。绕出去，70 秒够用。",
     tips:["WASD 走动","墙是高的方块，绕过去","出口在场地中心","迷路就沿着一边墙走"]
   },
   {
-    id:"vxjump", thumb:"assets/img24.jpg", name:"弹簧塔", creator:"萝卜乐子 3D 实验室", grad:"linear-gradient(135deg,#14324a,#7ee787)", emoji:"🦘",
+    id:"vxjump", thumb:"assets/img24-v2.jpg", name:"弹簧塔", creator:"萝卜乐子 3D 实验室", grad:"linear-gradient(135deg,#14324a,#7ee787)", emoji:"🦘",
     players:4.2, rating:91, tag:"跑酷", playable:true, is3d:true,
     desc:"一串高低错落的方块台阶，一路跳到最顶上的星星。掉下去要重来。",
     tips:["一格一格往上跳","空格起跳，注意落点","掉到海里回起点","摸到星星算通关"]
   },
   {
-    id:"vxchase", thumb:"assets/img25.jpg", name:"怪物追逐", creator:"萝卜乐子 3D 实验室", grad:"linear-gradient(135deg,#2a0a2a,#c86bd1)", emoji:"👾",
+    id:"vxchase", thumb:"assets/img25-v2.jpg", name:"怪物追逐", creator:"萝卜乐子 3D 实验室", grad:"linear-gradient(135deg,#2a0a2a,#c86bd1)", emoji:"👾",
     players:5.1, rating:92, tag:"生存", playable:true, is3d:true,
     desc:"一只方块怪物一直朝你走，速度不算快但不会停。绕柱子、拉开距离，撑 35 秒。",
     tips:["怪物会一直朝你走","绕着中间的台子转圈","被碰到掉一颗心","撑满 35 秒通关"]
   },
   {
-    id:"vxpush", thumb:"assets/img26.jpg", name:"推箱子", creator:"萝卜乐子 3D 实验室", grad:"linear-gradient(135deg,#33230f,#ffab40)", emoji:"📦",
+    id:"vxpush", thumb:"assets/img26-v2.jpg", name:"推箱子", creator:"萝卜乐子 3D 实验室", grad:"linear-gradient(135deg,#33230f,#ffab40)", emoji:"📦",
     players:3.9, rating:90, tag:"益智", playable:true, is3d:true,
     desc:"三个箱子，三个绿色目标点。走到箱子旁边推着它走，把三个都推回位置上。",
     tips:["走到箱子侧面就能推动","推到绿色圈里算归位","箱子推到边上就卡住了","三个全归位通关"]
   },
   {
-    id:"vxtower", thumb:"assets/img27.jpg", name:"螺旋塔", creator:"萝卜乐子 3D 实验室", grad:"linear-gradient(135deg,#101a34,#8fb7ff)", emoji:"🗼",
+    id:"vxtower", thumb:"assets/img27-v2.jpg", name:"螺旋塔", creator:"萝卜乐子 3D 实验室", grad:"linear-gradient(135deg,#101a34,#8fb7ff)", emoji:"🗼",
     players:4.5, rating:91, tag:"跑酷", playable:true, is3d:true,
     desc:"绕着塔一层层往上爬，越往上越窄。塔顶有颗星星在等你。",
     tips:["沿着方块往上绕","空格跳，别踩空","掉下来回起点","摸到塔顶星星通关"]
   },
   {
-    id:"vxdodge", thumb:"assets/img28.jpg", name:"落石区", creator:"萝卜乐子 3D 实验室", grad:"linear-gradient(135deg,#2b1000,#ff8a3d)", emoji:"☄️",
+    id:"vxdodge", thumb:"assets/img28-v2.jpg", name:"落石区", creator:"萝卜乐子 3D 实验室", grad:"linear-gradient(135deg,#2b1000,#ff8a3d)", emoji:"☄️",
     players:5.6, rating:93, tag:"生存", playable:true, is3d:true,
     desc:"一片空地上不停掉石头，地上先出现红圈预警。跑起来，撑满 50 秒。",
     tips:["红圈是落点，赶紧走开","被砸中掉一颗心","越到后面掉得越密","撑满 50 秒通关"]
   },
   {
-    id:"vxrace", thumb:"assets/img29.jpg", name:"绕圈竞速", creator:"萝卜乐子 3D 实验室", grad:"linear-gradient(135deg,#0d2b1f,#5ee0b0)", emoji:"🏁",
+    id:"vxrace", thumb:"assets/img29-v2.jpg", name:"绕圈竞速", creator:"萝卜乐子 3D 实验室", grad:"linear-gradient(135deg,#0d2b1f,#5ee0b0)", emoji:"🏁",
     players:4.8, rating:91, tag:"跑酷", playable:true, is3d:true,
     desc:"一圈环形跑道，绕中间的空洞跑三圈。没有对手，只跟时间比。",
     tips:["沿着环形跑道跑","别掉进中间的空洞","每绕一圈计一圈","三圈跑完通关"]
