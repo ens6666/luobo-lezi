@@ -98,60 +98,92 @@
   <div id="bootTxt" style="font-size:12px;color:#8d95a6">正在加载…</div>
 </div>
 <script>
-/* V6.1.3：加载页不按固定秒数，等“看得见的图片”全部加载完再撤 */
+/* V6.2：加载页必须等“整页所有图片”下载 + 解码完成，且 DOM 解析完毕才撤，撤前再做一次真实校验 */
 (function(){
   var sp=document.getElementById("bootSplash"), bar=document.getElementById("bootBar"), tx=document.getElementById("bootTxt");
   if(!sp) return;
-  var from = (window.__bootP && window.__bootP>0 && window.__bootP<100) ? window.__bootP : 6;
+  var from = (window.__bootP && window.__bootP>0 && window.__bootP<100) ? window.__bootP : 4;
   bar.style.transition="none"; bar.style.width=from+"%";
   try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){}
 
-  var tracked = [], total = 0, done = 0, finished = false;
-  var t0 = Date.now(), MIN = 450, MAX = 9000;
+  var t0=Date.now(), MIN=900, MAX=30000, finished=false, tick=null;
 
-  function inView(el){
-    var r = el.getBoundingClientRect();
-    return r.bottom > -60 && r.top < (window.innerHeight + 60);
-  }
-  function scan(){
-    var im = document.images, i, img;
-    for(i=0;i<im.length;i++){
-      img = im[i];
-      if(tracked.indexOf(img) >= 0) continue;
-      if(img.loading === "lazy" && !inView(img)) continue;
-      tracked.push(img); total++;
-      if(img.complete && img.naturalWidth > 0) done++;
-      else{
-        img.addEventListener("load", function(){ done++; }, {once:true});
-        img.addEventListener("error", function(){ done++; }, {once:true});
-      }
+  function frames(fn){ requestAnimationFrame(function(){ requestAnimationFrame(fn); }); }
+  function mark(img){ if(img.__rd) return; img.__rd=true; paint(); maybe(); }
+
+  function wait(img){
+    var ok=function(){ frames(function(){ mark(img); }); };
+    var p=null;
+    try{ p = (img.decode ? img.decode() : null); }catch(e){ p=null; }
+    if(p && p.then){
+      p.then(ok, ok);                 /* 解码成功或失败都算“处理完”，失败图不拖死加载页 */
+    }else if(img.complete){
+      ok();
+    }else{
+      img.addEventListener("load", ok, {once:true});
+      img.addEventListener("error", ok, {once:true});
     }
-    window.__bootStat = total + "/" + done;
   }
+
+  function scan(){
+    var im=document.images, i, img;
+    for(i=0;i<im.length;i++){
+      img=im[i];
+      if(img.__seen) continue;
+      img.__seen=true;
+      try{ if(img.loading==="lazy") img.loading="eager"; }catch(e){}   /* 屏外/懒加载的也立刻开始下载 */
+      wait(img);
+    }
+  }
+
+  function stat(){
+    var im=document.images, i, t=0, r=0, real=true;
+    for(i=0;i<im.length;i++){
+      t++;
+      if(im[i].__rd) r++;
+      if(!(im[i].complete && im[i].naturalWidth>0)) real=false;
+    }
+    return {total:t, ready:r, real:real};
+  }
+
   function paint(){
-    var p = total ? (from + (96-from) * (done/total)) : from;
+    var s=stat(), p;
+    window.__bootStat = s.total + "/" + s.ready + (s.real ? " real" : "");
+    p = s.total ? (from + (96-from)*(s.ready/s.total)) : from;
     bar.style.width = Math.min(96, Math.max(from, p)).toFixed(1) + "%";
-    tx.textContent = total ? ("正在加载图片 " + done + "/" + total) : "正在加载…";
+    tx.textContent = s.total ? ("正在加载图片 " + s.ready + "/" + s.total) : "正在加载…";
   }
+
+  function maybe(){
+    if(finished) return;
+    var s=stat();
+    if(document.readyState==="loading") return;      /* DOM 还没解析完，后面还有图，别急 */
+    if(s.total===0) return;
+    if(s.ready < s.total) return;
+    if(!s.real) return;                              /* 最后一道闸门：真的全部下载并可解码才放行 */
+    if(Date.now()-t0 < MIN) return;
+    finish();
+  }
+
   function finish(){
-    if(finished) return; finished = true;
-    clearInterval(iv);
+    if(finished) return;
+    var s=stat();
+    if(!s.real && Date.now()-t0 < MAX) return;       /* 还有图没到位就不撤（除非超时兜底） */
+    finished=true;
+    if(tick) clearInterval(tick);
     bar.style.transition="width .2s ease"; bar.style.width="100%";
     tx.textContent = window.__saveCarried ? "存档已带过来，马上开始" : "马上开始";
     setTimeout(function(){
       sp.style.opacity="0";
       setTimeout(function(){ if(sp.parentNode) sp.remove(); }, 460);
-    }, 170);
+    }, 200);
   }
 
   scan(); paint();
-  var iv = setInterval(function(){
-    if(finished) return;
-    scan(); paint();
-    if(total > 0 && done >= total && (Date.now() - t0) >= MIN) finish();
-  }, 110);
-  window.addEventListener("load", function(){ scan(); paint(); if(!total) finish(); });
-  setTimeout(finish, MAX);
+  tick=setInterval(function(){ scan(); paint(); maybe(); }, 120);
+  document.addEventListener("DOMContentLoaded", function(){ scan(); paint(); maybe(); });
+  window.addEventListener("load", function(){ scan(); paint(); maybe(); });
+  setTimeout(function(){ scan(); paint(); if(!finished) finish(); }, MAX);
 })();
 </script>
 <div class="bg"><img src="assets/img04-v2.jpg" alt=""></div>
