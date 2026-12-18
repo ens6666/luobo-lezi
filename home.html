@@ -106,7 +106,7 @@
   bar.style.transition="none"; bar.style.width=from+"%";
   try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){}
 
-  var t0=Date.now(), MIN=900, MAX=30000, finished=false, tick=null;
+  var t0=Date.now(), MIN=900, MAX=30000, finished=false, tick=null, lastMut=Date.now();
 
   function frames(fn){ requestAnimationFrame(function(){ requestAnimationFrame(fn); }); }
   function mark(img){ if(img.__rd) return; img.__rd=true; paint(); maybe(); }
@@ -172,7 +172,8 @@
   function maybe(){
     if(finished) return;
     var s=stat();
-    if(document.readyState==="loading") return;      /* DOM 还没解析完，后面还有图，别急 */
+    if(document.readyState!=="complete") return;     /* 整页资源没走完，别急 */
+    if(Date.now()-lastMut < 400) return;             /* DOM 刚变过：可能还有卡片要插进来 */
     if(s.total===0) return;
     if(s.ready < s.total) return;
     if(!s.real) return;                              /* 最后一道闸门：真的全部下载并可解码才放行 */
@@ -193,6 +194,8 @@
       setTimeout(function(){ if(sp.parentNode) sp.remove(); }, 460);
     }, 200);
   }
+
+  try{ new MutationObserver(function(){ lastMut=Date.now(); scan(); }).observe(document.documentElement,{childList:true,subtree:true}); }catch(e){}
 
   scan(); paint();
   tick=setInterval(function(){ scan(); paint(); maybe(); }, 120);
