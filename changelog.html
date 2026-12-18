@@ -55,7 +55,7 @@
   <div id="bootTxt" style="font-size:12px;color:#8d95a6">正在加载…</div>
 </div>
 <script>
-/* V6.2：加载页必须等“整页所有图片”下载 + 解码完成，且 DOM 解析完毕才撤；坏图/超时自动重试，撤前再做真实校验 */
+/* V6.2：加载页必须等“整页所有图片”下载 + 解码完成，且图片总数稳定后才撤；坏图/超时自动重试 */
 (function(){
   var sp=document.getElementById("bootSplash"), bar=document.getElementById("bootBar"), tx=document.getElementById("bootTxt");
   if(!sp) return;
@@ -63,7 +63,8 @@
   bar.style.transition="none"; bar.style.width=from+"%";
   try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){}
 
-  var t0=Date.now(), MIN=900, MAX=30000, finished=false, tick=null, lastMut=Date.now();
+  var t0=Date.now(), MIN=800, MAX=30000, finished=false, tick=null;
+  var stable=0, lastTotal=-1;
 
   function frames(fn){ requestAnimationFrame(function(){ requestAnimationFrame(fn); }); }
   function mark(img){ if(img.__rd) return; img.__rd=true; paint(); maybe(); }
@@ -126,14 +127,27 @@
     tx.textContent = s.total ? ("正在加载图片 " + s.ready + "/" + s.total) : "正在加载…";
   }
 
+  function rendered(){
+    var ids=["continueGrid","gameGrid2d","gameGrid3d"], found=0, filled=0, i, el;
+    for(i=0;i<ids.length;i++){
+      el=document.getElementById(ids[i]);
+      if(el){ found++; if(el.children.length) filled++; }
+    }
+    return found===0 ? true : filled>0;      /* 大厅卡片区还没填东西就继续等 */
+  }
+
   function maybe(){
     if(finished) return;
     var s=stat();
-    if(document.readyState!=="complete") return;     /* 整页资源没走完，别急 */
-    if(Date.now()-lastMut < 400) return;             /* DOM 刚变过：可能还有卡片要插进来 */
+    if(s.total!==lastTotal){ lastTotal=s.total; stable=0; return; }  /* 还有新图插进来，重新计时 */
+    stable++;
+    if(document.readyState==="loading") return;
     if(s.total===0) return;
+    if(!rendered()) return;                       /* 卡片还没渲染出来 */
+    if(stable < 6) return;                        /* 图总数连续约 0.8 秒不变 */
     if(s.ready < s.total) return;
-    if(!s.real) return;                              /* 最后一道闸门：真的全部下载并可解码才放行 */
+    if(!s.real) return;
+    if(!s.real) return;                           /* 最后一道闸门：真的全部下载并可解码 */
     if(Date.now()-t0 < MIN) return;
     finish();
   }
@@ -141,7 +155,7 @@
   function finish(){
     if(finished) return;
     var s=stat();
-    if(!s.real && Date.now()-t0 < MAX) return;       /* 还有图没到位就不撤（除非超时兜底） */
+    if(!s.real && Date.now()-t0 < MAX) return;    /* 还有图没到位就不撤（除非超时兜底） */
     finished=true;
     if(tick) clearInterval(tick);
     bar.style.transition="width .2s ease"; bar.style.width="100%";
@@ -151,8 +165,6 @@
       setTimeout(function(){ if(sp.parentNode) sp.remove(); }, 460);
     }, 200);
   }
-
-  try{ new MutationObserver(function(){ lastMut=Date.now(); scan(); }).observe(document.documentElement,{childList:true,subtree:true}); }catch(e){}
 
   scan(); paint();
   tick=setInterval(function(){ scan(); paint(); maybe(); }, 120);
