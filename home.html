@@ -98,7 +98,7 @@
   <div id="bootTxt" style="font-size:12px;color:#8d95a6">正在加载…</div>
 </div>
 <script>
-/* V6.2：加载页必须等“整页所有图片”下载 + 解码完成，且 DOM 解析完毕才撤，撤前再做一次真实校验 */
+/* V6.2：加载页必须等“整页所有图片”下载 + 解码完成，且 DOM 解析完毕才撤；坏图/超时自动重试，撤前再做真实校验 */
 (function(){
   var sp=document.getElementById("bootSplash"), bar=document.getElementById("bootBar"), tx=document.getElementById("bootTxt");
   if(!sp) return;
@@ -111,17 +111,32 @@
   function frames(fn){ requestAnimationFrame(function(){ requestAnimationFrame(fn); }); }
   function mark(img){ if(img.__rd) return; img.__rd=true; paint(); maybe(); }
 
-  function wait(img){
-    var ok=function(){ frames(function(){ mark(img); }); };
+  function wait(img, tries){
+    tries = tries || 0;
+    var done=false, to=null;
+    function settle(){ if(done) return; done=true; if(to) clearTimeout(to); frames(function(){ mark(img); }); }
+    function retry(){
+      if(done) return;
+      if(to) clearTimeout(to);
+      if(tries < 3){
+        tries++;
+        var base=img.src.split("#")[0].split("?")[0];
+        img.src = base + "?r=" + tries + "&t=" + Date.now();   /* 断流/坏图：带新参数重下，绕开缓存与截断 */
+        wait(img, tries);
+      }else settle();
+    }
+    to = setTimeout(retry, 8000);                              /* 8 秒没动静就重试 */
     var p=null;
     try{ p = (img.decode ? img.decode() : null); }catch(e){ p=null; }
     if(p && p.then){
-      p.then(ok, ok);                 /* 解码成功或失败都算“处理完”，失败图不拖死加载页 */
-    }else if(img.complete){
-      ok();
+      p.then(function(){ settle(); }, function(){ retry(); });
+    }else if(img.complete && img.naturalWidth>0){
+      settle();
+    }else if(img.complete && img.naturalWidth===0){
+      retry();
     }else{
-      img.addEventListener("load", ok, {once:true});
-      img.addEventListener("error", ok, {once:true});
+      img.addEventListener("load", function(){ settle(); }, {once:true});
+      img.addEventListener("error", function(){ retry(); }, {once:true});
     }
   }
 
@@ -132,7 +147,7 @@
       if(img.__seen) continue;
       img.__seen=true;
       try{ if(img.loading==="lazy") img.loading="eager"; }catch(e){}   /* 屏外/懒加载的也立刻开始下载 */
-      wait(img);
+      wait(img, 0);
     }
   }
 
