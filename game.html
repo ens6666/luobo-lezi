@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>萝卜乐子 · 方块世界，随便造</title>
-<meta name="description" content="萝卜乐子 V6.1.3：一个方块风格的小游戏平台，27 款游戏每款 30 关，每一关都长得不一样，一套形象、一个钱包。">
+<meta name="description" content="萝卜乐子 V6.1.5：一个方块风格的小游戏平台，27 款小游戏——26 款各 30 关闯关，萝卜飞行是无限模式。一套形象、一个钱包。">
 <link rel="icon" type="image/png" href="assets/img01-v2.png">
 <link rel="apple-touch-icon" href="assets/img02-v2.png">
 <style>
@@ -928,7 +928,7 @@ a{color:inherit;text-decoration:none}
 }
 </style>
 <script>
-/* V6.1.3：从旧豆包地址搬存档过来。旧页面会把存档塞在 #save= 里跳过来，这里先落盘再启动游戏。 */
+/* V6.1.5：从旧豆包地址搬存档过来。旧页面会把存档塞在 #save= 里跳过来，这里先落盘再启动游戏。 */
 (function(){
   var pm = location.hash.match(/[#&]p=(\d+)/);
   if(pm) window.__bootP = parseInt(pm[1], 10) || 0;
@@ -1086,7 +1086,7 @@ a{color:inherit;text-decoration:none}
 <header class="topbar">
   <div class="logo" id="logoBtn">
     <div class="logo-mark"><img src="assets/img01-v2.png" alt="萝卜乐子图标"></div>
-    <div class="logo-text">萝卜<span class="accent">乐子</span><span class="ver-pill">V6.1.3</span></div>
+    <div class="logo-text">萝卜<span class="accent">乐子</span><span class="ver-pill">V6.1.5</span></div>
   </div>
   <nav class="topnav">
     <button class="on" data-nav="home">首页</button>
@@ -1429,13 +1429,13 @@ a{color:inherit;text-decoration:none}
         <div class="about-card">
           <img class="about-icon" src="assets/img01-v2.png" alt="萝卜乐子应用图标">
           <div>
-            <div class="about-name">萝卜乐子<span class="v">V6.1.3</span></div>
+            <div class="about-name">萝卜乐子<span class="v">V6.1.5</span></div>
             <div class="about-desc">方块世界，随便造<br>单文件小游戏平台 · 27 款游戏 · 2D / 3D 双分类 · 一套形象 · 一个钱包</div>
           </div>
         </div>
         <div style="font-size:12px;color:#6b7280;line-height:1.8;margin-top:12px;border-top:1px solid var(--line);padding-top:10px">
           所有数据只保存在你的浏览器里，换设备或清缓存就会丢。<br>
-          当前版本 V6.1.3 · 整个游戏在 GitHub 上：图片、字体都在仓库里，一个网址打开就玩，不碰豆包。从旧豆包地址过来的存档会自动搬过来，不需要手动导出。
+          当前版本 V6.1.5 · 整个游戏在 GitHub 上：图片、字体都在仓库里，一个网址打开就玩，不碰豆包。从旧豆包地址过来的存档会自动搬过来，不需要手动导出。
 另有 30 关关卡化、作弊码 666888 与一次性后悔、回车键过关等此前改动。</div>
         <div style="margin-top:12px">
           <a href="changelog.html" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#c2410c;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:7px 13px;background:#fff;font-weight:600">📜 更新日志（站内页面）</a>
@@ -1511,7 +1511,7 @@ a{color:inherit;text-decoration:none}
     <div class="pause-menu hidden" id="pauseMenu">
       <div class="pause-card">
         <h3 id="pauseTitle">菜单</h3>
-        <p id="pauseSub">V6.1.3 · 继续、设置、退出都在这里</p>
+        <p id="pauseSub">V6.1.5 · 继续、设置、退出都在这里</p>
         <div class="gset">
           <div class="grow"><span>游戏音效</span><button class="gsw on" id="pauseSfx">开</button></div>
           <div class="grow"><span>屏幕震动</span><button class="gsw on" id="pauseShake">开</button></div>
@@ -1556,7 +1556,7 @@ a{color:inherit;text-decoration:none}
 <script>
 "use strict";
 /* =======================================================================
-   萝卜乐子 V6.1.3 — 单文件游戏平台
+   萝卜乐子 V6.1.5 — 单文件游戏平台
    1 数据与工具 · 2 角色绘制 · 3 平台 UI · 4 游戏外壳
    5 障碍跑 · 6 方块雨 · 7 大亨 · 8 天际线 · 9 塔防 · 10 躲猫猫
    ======================================================================= */
@@ -1647,8 +1647,8 @@ const GAMES = [
   {
     id:"flap", thumb:"assets/img15-v2.jpg", name:"萝卜飞行", creator:"风洞工作室", grad:"linear-gradient(135deg,#6fc2f0,#cdeeff)", emoji:"🪶",
     players:7.3, rating:96, tag:"跑酷", playable:true,
-    desc:"一根会飞的萝卜，穿过一根根管道。按一下扇一下翅膀，飞太高飞太低都要撞。",
-    tips:["空格或点屏幕扇翅膀","穿过一组管道 +1 分","撞管道、撞地、飞出顶部都结束","节奏稳住就能飞很远"]
+    desc:"一根会飞的萝卜，穿过一根根管道。按一下扇一下翅膀，轻轻点就能停在空中。没有关卡，能飞多远算多远。",
+    tips:["空格或点屏幕扇翅膀","穿过一组管道 +1 分","撞管道或掉到地上就结束","无限模式，想飞多久飞多久"]
   },
   {
     id:"beam", thumb:"assets/img16-v2.jpg", name:"光束躲避", creator:"旋转机关", grad:"linear-gradient(135deg,#0b0f24,#ff5a78)", emoji:"⚡",
@@ -1841,7 +1841,7 @@ try{
   }
 }catch(e){}
 function persist(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify(save)); }catch(e){} }
-/* V6.1.3：存档搬运完成后提示一次 */
+/* V6.1.5：存档搬运完成后提示一次 */
 if(window.__saveCarried){
   setTimeout(function(){
     try{ toast("存档已从旧地址搬过来：🥕 " + fmt(save.wallet) + " 乐子币，进度都在"); }catch(e){}
@@ -2693,7 +2693,7 @@ function renderDetail(g){
     <div class="statline"><span>好评率</span><span>👍 ${g.rating}%</span></div>
     <div class="statline"><span>类型</span><span>${g.tag}</span></div>
     <div class="statline"><span>你的纪录</span><span>${mine ? fmtScore(mine, meta) : "暂无"}</span></div>
-    <div class="statline"><span>关卡进度</span><span>${LVCFG[g.id] ? (lvCleared(g.id) >= LV_MAX ? "30 / 30 · 全部通关" : lvCleared(g.id) + " / 30 · 当前第 " + lvOf(g.id) + " 关") : "—"}</span></div>`;
+    <div class="statline"><span>关卡进度</span><span>${LVCFG[g.id] ? (lvCleared(g.id) >= LV_MAX ? "30 / 30 · 全部通关" : lvCleared(g.id) + " / 30 · 当前第 " + lvOf(g.id) + " 关") : (g.id === "flap" ? "无限模式 · 不设关卡" : "—")}</span></div>`;
 
   const servers = [
     {n:"官方服务器 #1", c:"8 / 12", p:66},
@@ -4642,8 +4642,6 @@ function applyLvMod2D(id, lv){
     } else if(id === "catch"){
       catcher.t = Math.round(60 * tg) + 8;
       catcher.spawn = Math.max(0.2, 0.5 / spd);
-    } else if(id === "flap"){
-      flapg.spawn = Math.max(0.95, 1.6 / spd);
     } else if(id === "drone"){
       droneg.t = Math.round(70 * tg) + 8;
     } else if(id === "pong"){
@@ -6070,43 +6068,49 @@ const flapg = {y:0, vy:0, pipes:[], score:0, t:0, ended:false, spawn:0, started:
 function flapStart(){
   API.resize();
   flapg.y = API.H * 0.45; flapg.vy = 0; flapg.pipes = []; flapg.score = 0;
-  flapg.t = 0; flapg.ended = false; flapg.spawn = 1.1; flapg.started = false;
+  flapg.t = 0; flapg.ended = false; flapg.spawn = 1.8; flapg.started = false;
 }
 function flapTap(){
   if(flapg.ended) return;
   flapg.started = true;
-  flapg.vy = -430;
+  flapg.vy = -400;
   sfx(620,.05,"square",.03,90);
 }
 function flapEnd(win){
   if(flapg.ended) return;
   flapg.ended = true;
-  showResult({icon: win ? "🪶" : "💫", title: win ? "穿够了！" : "撞上了", sub: win ? "这一关的管道数已经穿过去了" : "空格或点屏幕，节奏别乱",
-    rows:[["通过管道", flapg.score],["存活", flapg.t.toFixed(1) + "s"]],
-    stars: flapg.score >= 12 ? 3 : flapg.score >= 7 ? 2 : flapg.score >= 3 ? 1 : 0,
+  showResult({icon:"💫", title:"撞上了", sub:"无限模式 · 这次穿过 " + flapg.score + " 根管道，没有终点，下次飞更远",
+    rows:[["穿过管道", flapg.score],["存活", flapg.t.toFixed(1) + "s"]],
+    stars: flapg.score >= 40 ? 3 : flapg.score >= 18 ? 2 : flapg.score >= 6 ? 1 : 0,
     again: ()=> startGame("flap")});
 }
 function flapUpdate(dt){
   const ctx = API.ctx, W = API.W, H = API.H;
-  const px = W * 0.32, r = 20, gap = Math.max(140, H*0.26);
+  const px = W * 0.32, r = 20, gap = Math.max(210, H*0.34);   /* 无限模式：洞放宽，别再那么挤 */
   if(!flapg.ended){
-    flapg.t += dt;
-    flapg.vy += 1250 * dt;
-    flapg.y += flapg.vy * dt;
-    if(gs.keys.Space && flapg.vy > -80) flapTap();
-    if(flapg.y > H - 50 || flapg.y < -40) flapEnd();
+    if(!flapg.started){
+      flapg.y = H * 0.42;                       /* 第一次点击前悬停，别一进来就往下掉 */
+    }else{
+      flapg.t += dt;
+      flapg.vy += 980 * dt;
+      flapg.y += flapg.vy * dt;
+      if(gs.keys.Space && flapg.vy > -80) flapTap();
+      if(flapg.y > H - 46){ flapEnd(); }
+      if(flapg.y < -30){ flapg.y = -30; flapg.vy = 0; }   /* 撞天花板不掉命，只贴顶 */
+    }
     flapg.spawn -= dt;
     if(flapg.spawn <= 0 && flapg.started){
-      flapg.spawn = Math.max(1.05, 1.75 - flapg.t*0.012);
-      const cy = 90 + Math.random() * (H - 260);
+      flapg.spawn = Math.max(1.35, 2.0 - flapg.t*0.012);
+      const half = gap/2;
+      const cy = half + 46 + Math.random() * Math.max(40, H - gap - 190);
       flapg.pipes.push({x: W + 60, cy, gap, got:false});
     }
     for(let i = flapg.pipes.length-1; i >= 0; i--){
       const p = flapg.pipes[i];
-      p.x -= 250 * dt;
+      p.x -= (195 + Math.min(105, flapg.t*2.0)) * dt;
       if(p.x < -70){ flapg.pipes.splice(i,1); continue; }
       if(!p.got && p.x + 34 < px){ p.got = true; flapg.score++; sfx(760,.06,"square",.035,110); }
-      if(Math.abs(p.x - px) < 34 + r){
+      if(Math.abs(p.x - px) < 30 + r*0.75){
         if(flapg.y < p.cy - p.gap/2 || flapg.y > p.cy + p.gap/2){ flapEnd(); }
       }
     }
@@ -6983,7 +6987,6 @@ const LVCFG = {
   snake: {u:"节", label:"吃到的萝卜", get:()=>Math.max(0, snakeg.body.length-3), goal:lv=>2+(lv-1), win:()=>snakeEnd(true)},
   mem:   {cap:1, u:"对", label:"配对成功", get:()=>memg.done, goal:lv=>Math.min(8, 1+Math.ceil((lv-1)*7/29)), win:()=>memEnd(true)},
   mole:  {u:"只", label:"打中地鼠", get:()=>moleg.score, goal:lv=>5+Math.round((lv-1)*1.2), win:()=>moleEnd(true)},
-  flap:  {u:"根", label:"穿过管道", get:()=>flapg.score, goal:lv=>2+Math.round((lv-1)*0.9), win:()=>flapEnd(true)},
   beam:  {u:"秒", label:"坚持时间", get:()=>beamg.t, goal:lv=>Math.min(60, 8+(lv-1)*1.8), win:()=>beamEnd(true)},
   drone: {u:"单", label:"送达订单", get:()=>droneg.cur, goal:lv=>Math.min(3, 1+Math.floor((lv-1)/10)), win:()=>droneEnd(true)},
   pong:  {cap:1, u:"分", label:"先到分数", get:()=>pongg.ps, goal:lv=>Math.min(14, 1+Math.ceil((lv-1)*13/29)), win:()=>pongEnd(true)},
@@ -7115,13 +7118,13 @@ function showResult({icon, title, sub, rows, stars, again, won}){
       <div class="r-row"><span>本关目标</span><b>${target}</b></div>
       <div class="r-row"><span>本关成绩</span><b>${nowTxt}</b></div>`;
   }
-  const mainTxt = pass ? (lastLv ? "全部 30 关已通关" : "进入第 " + (lv + 1) + " 关") : ("再试第 " + lv + " 关");
+  const mainTxt = C ? (pass ? (lastLv ? "全部 30 关已通关" : "进入第 " + (lv + 1) + " 关") : ("再试第 " + lv + " 关")) : "再来一次";
   const tipTxt = pass
     ? (lastLv ? "这款游戏的 30 关全打穿了，去别的游戏看看？" : "🎉 通关！第 " + (lv + 1) + " 关已解锁")
     : "差一点，再来一次这一关";
 
   const card = $("#resultCard");
-  card.className = "result" + (pass ? "" : " fail");
+  card.className = "result" + ((C && !pass) ? " fail" : "");
   card.innerHTML = `
     <div class="big">${icon}</div>
     <h2>${title}</h2>
