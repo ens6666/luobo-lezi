@@ -6031,7 +6031,7 @@ function racerUpdate(dt){
     if(racerg.spawn<=0){
       racerg.spawn=lerp(0.95, 0.42, diff)+rnd(-0.05,0.06);
       racerg.rows.push({lane:Math.floor(rnd(0,3)), y:-50, vy:rnd(230,290)+diff*180,
-        kind:Math.random()<0.5?"🚧":"🚙"});
+        kind:Math.random()<0.5?"🚧":"🚗"});
     }
     racerg.coinSpawn-=dt;
     if(racerg.coinSpawn<=0){
@@ -6057,17 +6057,38 @@ function racerUpdate(dt){
     }
     if(racerg.dodged>=lvGoalOf("racer", gs.lv||1)) racerEnd(true);
   }
-  g2Bg(ctx, W, H, "#101826", "#243b55");
-  // 车道线
-  ctx.strokeStyle="rgba(255,255,255,.14)"; ctx.lineWidth=2;
-  for(let l=1;l<3;l++){ const x=W*(l/3); ctx.beginPath(); ctx.moveTo(x,60); ctx.lineTo(x,H); ctx.stroke(); }
-  racerg.rows.forEach(b=>{ g2Emoji(ctx, b.kind, racerLaneX(b.lane), b.y, 44); });
+  // 背景：清晨蓝天 → 沥青赛道
+  g2Bg(ctx, W, H, "#173049", "#2c5270");
+  const roadX0 = W*0.15, roadX1 = W*0.85;
+  ctx.fillStyle = "#22272f";
+  ctx.fillRect(roadX0, 0, roadX1-roadX0, H);
+  // 左右路肩
+  ctx.fillStyle = "#3a4250";
+  ctx.fillRect(roadX0-8, 0, 8, H);
+  ctx.fillRect(roadX1, 0, 8, H);
+  // 车道虚线分隔
+  ctx.strokeStyle = "rgba(255,255,255,.5)"; ctx.lineWidth=3; ctx.setLineDash([18,20]);
+  for(let l=1;l<3;l++){ const x=W*(l/3); ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
+  ctx.setLineDash([]);
+  // 障碍（浅色底块衬托，暗底上也看得清）
+  racerg.rows.forEach(b=>{
+    const bx=racerLaneX(b.lane), by=b.y;
+    ctx.fillStyle="rgba(255,255,255,.10)"; g2RR(ctx,bx-30,by-26,60,52,10); ctx.fill();
+    g2Emoji(ctx, b.kind, bx, by, 44);
+  });
   racerg.coins.forEach(c=>{ g2Emoji(ctx, "🪙", racerLaneX(c.lane), c.y, 34); });
-  // 车
+  // 玩家：红色方块赛车 + 胡萝卜车手
   const blink=racerg.inv>0 && Math.floor(racerg.t*12)%2===0;
-  if(!blink) g2Emoji(ctx, "🥕", racerg.x, py-30, 52);
-  g2Txt(ctx, "躲过 " + racerg.dodged, 26, 36, 20, "#ffe9c7", "left");
-  g2Txt(ctx, "❤️".repeat(Math.max(0,racerg.hp)), W-26, 36, 18, "#fff", "right");
+  if(!blink){
+    ctx.fillStyle="#b53228"; g2RR(ctx,racerg.x-20,py-24,40,16,8); ctx.fill();
+    ctx.fillStyle="#e0483a"; g2RR(ctx,racerg.x-34,py-16,68,34,12); ctx.fill();
+    ctx.fillStyle="#15181d";
+    ctx.beginPath(); ctx.arc(racerg.x-24,py+15,9,0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(racerg.x+24,py+15,9,0,Math.PI*2); ctx.fill();
+    g2Emoji(ctx, "🥕", racerg.x, py-32, 32);
+  }
+  g2Txt(ctx, "躲过 " + racerg.dodged, 26, 40, 20, "#ffe9c7", "left");
+  g2Txt(ctx, "❤️".repeat(Math.max(0,racerg.hp)), W-26, 40, 18, "#fff", "right");
 }
 
 /* ---------- 萝卜消消乐（2D 三消） ---------- */
@@ -6143,14 +6164,16 @@ function m3Click(px,py){
 function m3Update(dt){
   const ctx=API.ctx, W=API.W, H=API.H, L=m3Layout();
   m3g.lock=Math.max(0, m3g.lock-dt);
-  g2Bg(ctx, W, H, "#2a1635", "#4a2557");
+  g2Bg(ctx, W, H, "#351b46", "#5c2f6b");
   for(let r=0;r<6;r++) for(let c=0;c<6;c++){
     const x=L.ox+c*L.cw, y=L.oy+r*L.ch, w=L.cw-10, h=L.ch-10;
     const idx=r*6+c, sel=m3g.sel===idx;
-    ctx.fillStyle=sel?"rgba(255,209,102,.28)":"rgba(255,255,255,.08)";
+    const even=(r+c)%2===0;
+    ctx.fillStyle=sel?"rgba(255,209,102,.30)":(even?"rgba(255,255,255,.14)":"rgba(255,255,255,.07)");
     g2RR(ctx, x+5, y+5, w, h, 12); ctx.fill();
     if(sel){ ctx.strokeStyle="#ffd166"; ctx.lineWidth=2.4; g2RR(ctx, x+5, y+5, w, h, 12); ctx.stroke(); }
-    g2Emoji(ctx, m3g.grid[r][c], x+5+w/2, y+5+h/2, Math.min(w,h)*0.55);
+    const ic=m3g.grid[r][c];
+    if(ic) g2Emoji(ctx, ic, x+5+w/2, y+5+h/2, Math.min(w,h)*0.62);
   }
   g2Txt(ctx, "得分 " + m3g.score, 26, 36, 20, "#ffe9c7", "left");
   g2Txt(ctx, "步数 " + Math.max(0,m3g.moves), W-26, 36, 20, "#e9dcff", "right");
