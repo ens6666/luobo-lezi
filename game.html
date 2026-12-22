@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>萝卜乐子 · 方块世界，随便造</title>
-<meta name="description" content="萝卜乐子 V6.1.5：一个方块风格的小游戏平台，27 款小游戏——26 款各 30 关闯关，萝卜飞行是无限模式。一套形象、一个钱包。">
+<meta name="description" content="萝卜乐子 V6.2：一个方块风格的小游戏平台，30 款小游戏——29 款各 30 关闯关，萝卜飞行是无限模式。一套形象、一个钱包。">
 <link rel="icon" type="image/png" href="assets/img01-v2.png">
 <link rel="apple-touch-icon" href="assets/img02-v2.png">
 <style>
@@ -1086,7 +1086,7 @@ a{color:inherit;text-decoration:none}
 <header class="topbar">
   <div class="logo" id="logoBtn">
     <div class="logo-mark"><img src="assets/img01-v2.png" alt="萝卜乐子图标"></div>
-    <div class="logo-text">萝卜<span class="accent">乐子</span><span class="ver-pill">V6.1.5</span></div>
+    <div class="logo-text">萝卜<span class="accent">乐子</span><span class="ver-pill">V6.2</span></div>
   </div>
   <nav class="topnav">
     <button class="on" data-nav="home">首页</button>
@@ -1140,7 +1140,7 @@ a{color:inherit;text-decoration:none}
             <div class="hero-in">
               <div class="hero-tag">🔥 本周精选 · 官方推荐</div>
               <h1>在方块世界里，<br>做点<em>萝卜乐子</em></h1>
-              <p>踩方块、躲岩浆、开工厂、守塔防。27 款小游戏，2D 与 3D 分开放，想玩就玩。</p>
+              <p>踩方块、躲岩浆、开工厂、守塔防。30 款小游戏，2D 与 3D 分开放，想玩就玩。</p>
               <div class="hero-btns">
                 <button class="btn btn-play" data-hero="obby">▶ 立即开玩</button>
                 <button class="btn btn-ghost" data-hero="discover">看看全部游戏</button>
@@ -1429,13 +1429,13 @@ a{color:inherit;text-decoration:none}
         <div class="about-card">
           <img class="about-icon" src="assets/img01-v2.png" alt="萝卜乐子应用图标">
           <div>
-            <div class="about-name">萝卜乐子<span class="v">V6.1.5</span></div>
-            <div class="about-desc">方块世界，随便造<br>单文件小游戏平台 · 27 款游戏 · 2D / 3D 双分类 · 一套形象 · 一个钱包</div>
+            <div class="about-name">萝卜乐子<span class="v">V6.2</span></div>
+            <div class="about-desc">方块世界，随便造<br>单文件小游戏平台 · 30 款游戏 · 2D / 3D 双分类 · 一套形象 · 一个钱包</div>
           </div>
         </div>
         <div style="font-size:12px;color:#6b7280;line-height:1.8;margin-top:12px;border-top:1px solid var(--line);padding-top:10px">
           所有数据只保存在你的浏览器里，换设备或清缓存就会丢。<br>
-          当前版本 V6.1.5 · 整个游戏在 GitHub 上：图片、字体都在仓库里，一个网址打开就玩，不碰豆包。从旧豆包地址过来的存档会自动搬过来，不需要手动导出。
+          当前版本 V6.2 · 整个游戏在 GitHub 上：图片、字体都在仓库里，一个网址打开就玩，不碰豆包。从旧豆包地址过来的存档会自动搬过来，不需要手动导出。
 另有 30 关关卡化、作弊码 666888 与一次性后悔、回车键过关等此前改动。</div>
         <div style="margin-top:12px">
           <a href="changelog.html" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#c2410c;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:7px 13px;background:#fff;font-weight:600">📜 更新日志（站内页面）</a>
@@ -1511,7 +1511,7 @@ a{color:inherit;text-decoration:none}
     <div class="pause-menu hidden" id="pauseMenu">
       <div class="pause-card">
         <h3 id="pauseTitle">菜单</h3>
-        <p id="pauseSub">V6.1.5 · 继续、设置、退出都在这里</p>
+        <p id="pauseSub">V6.2 · 继续、设置、退出都在这里</p>
         <div class="gset">
           <div class="grow"><span>游戏音效</span><button class="gsw on" id="pauseSfx">开</button></div>
           <div class="grow"><span>屏幕震动</span><button class="gsw on" id="pauseShake">开</button></div>
@@ -1556,7 +1556,7 @@ a{color:inherit;text-decoration:none}
 <script>
 "use strict";
 /* =======================================================================
-   萝卜乐子 V6.1.5 — 单文件游戏平台
+   萝卜乐子 V6.2 — 单文件游戏平台
    1 数据与工具 · 2 角色绘制 · 3 平台 UI · 4 游戏外壳
    5 障碍跑 · 6 方块雨 · 7 大亨 · 8 天际线 · 9 塔防 · 10 躲猫猫
    ======================================================================= */
@@ -1733,6 +1733,24 @@ const GAMES = [
     players:4.8, rating:91, tag:"跑酷", playable:true, is3d:true,
     desc:"一圈环形跑道，绕中间的空洞跑三圈。没有对手，只跟时间比。",
     tips:["沿着环形跑道跑","别掉进中间的空洞","每绕一圈计一圈","三圈跑完通关"]
+  },
+  {
+    id:"racer", grad:"linear-gradient(135deg,#14203a,#3a6fd1)", emoji:"🚗",
+    name:"萝卜赛车", creator:"极速萝卜队", players:3.6, rating:90, tag:"跑酷", playable:true,
+    desc:"三条车道上车流来回窜。左右换道躲开障碍，顺手捡金币，躲过越多越快冲线。",
+    tips:["← → 或 A / D 换车道","撞到障碍掉一颗心，共三颗","躲过一辆障碍算一次成绩","金币一枚加 3 分"]
+  },
+  {
+    id:"match3", grad:"linear-gradient(135deg,#3a1640,#c05bb0)", emoji:"🍬",
+    name:"萝卜消消乐", creator:"糖果工坊", players:4.4, rating:92, tag:"益智", playable:true,
+    desc:"一屏萝卜番茄彩椒蘑菇玉米，点两个相邻的换一下，串起三个一样的就消掉。步数有限，分越高越好。",
+    tips:["点选两个相邻的对换","横或竖连成三个就消除","消除越多加分越多","20 步内攒够本关分数"]
+  },
+  {
+    id:"vxride", grad:"linear-gradient(135deg,#0e2f3a,#37b6c9)", emoji:"🛶",
+    name:"漂流赛道", creator:"萝卜乐子 3D 实验室", players:3.2, rating:90, tag:"跑酷", playable:true, is3d:true,
+    desc:"一条架在水上的窄赛道，路上横挪的路障来回挡。躲开它们，一路冲到对岸的旗帜。",
+    tips:["WASD / 方向键沿赛道跑","路障会左右平移，提前让开","碰到路障掉一颗心","冲到对岸旗帜就算通关"]
   }
 ];
 
@@ -1761,7 +1779,8 @@ const PAD_MODE = {
   catch:"dir", brick:"both", snake:"dir", mem:"none", mole:"none", flap:"none",
   beam:"dir", drone:"dir", pong:"dir", stomp:"both",
   vxrun:"both", vxcoin:"both", vxlava:"both", vxmaze:"dir", vxjump:"both",
-  vxchase:"dir", vxpush:"dir", vxtower:"both", vxdodge:"dir", vxrace:"dir"
+  vxchase:"dir", vxpush:"dir", vxtower:"both", vxdodge:"dir", vxrace:"dir",
+  racer:"dir", match3:"none", vxride:"both"
 };
 
 const ACHS = [
@@ -3099,6 +3118,9 @@ const HUD_CFG = {
   vxtower: {hearts:1, time:1, coins:0, touch:1, canvas:1},
   vxdodge: {hearts:1, time:1, coins:0, touch:1, canvas:1},
   vxrace: {hearts:0, time:1, coins:0, touch:1, canvas:1},
+  racer:  {hearts:1, time:0, coins:1, touch:1, canvas:1},
+  match3: {hearts:0, time:0, coins:1, touch:0, canvas:1},
+  vxride: {hearts:1, time:1, coins:0, touch:1, canvas:1},
 };
 
 const API = (()=>{
@@ -3182,6 +3204,8 @@ function startGame(id){
   if(id === "drone") droneStart();
   if(id === "pong") pongStart();
   if(id === "stomp") stompStart();
+  if(id === "racer") racerStart();
+  if(id === "match3") m3Start();
   if(id.indexOf("vx") === 0) vxStart(id);
   applyLvMod2D(id, gs.lv);
 
@@ -3246,6 +3270,8 @@ function loop(t){
     else if(gs.id === "drone") droneUpdate(dt);
     else if(gs.id === "pong") pongUpdate(dt);
     else if(gs.id === "stomp") stompUpdate(dt);
+    else if(gs.id === "racer") racerUpdate(dt);
+    else if(gs.id === "match3") m3Update(dt);
     else if(gs.id.indexOf("vx") === 0) vxUpdate(dt);
     lvTick(dt);
   }catch(err){
@@ -3291,6 +3317,8 @@ function restartGame(){
   if(gs.id === "drone") droneStart();
   if(gs.id === "pong") pongStart();
   if(gs.id === "stomp") stompStart();
+  if(gs.id === "racer") racerStart();
+  if(gs.id === "match3") m3Start();
   if(gs.id.indexOf("vx") === 0) vxStart(gs.id);
   if(gs.id === "tycoon"){ cancelAnimationFrame(tycoon.raf); tycoonStop(); tycoonStart(); }
   gs.last = performance.now();
@@ -5970,6 +5998,164 @@ function memUpdate(dt){
   g2Txt(ctx, "⏱ " + Math.max(0, memg.t).toFixed(0) + "s", W-26, 36, 20, "#e9dcff", "right");
 }
 
+/* ---------- 萝卜赛车（2D 三车道躲避） ---------- */
+const racerg = {lane:1, x:0, rows:[], coins:[], hp:3, score:0, dodged:0, t:0, ended:false, inv:0, spawn:0, coinSpawn:0};
+function racerLaneX(l){ const W=API.W; return W*(1/6 + l/3); }
+function racerStart(){
+  API.resize();
+  racerg.lane=1; racerg.x=racerLaneX(1);
+  racerg.rows=[]; racerg.coins=[];
+  racerg.hp=3; racerg.score=0; racerg.dodged=0;
+  racerg.t=0; racerg.ended=false; racerg.inv=0; racerg.spawn=0.6; racerg.coinSpawn=1.3;
+}
+function racerEnd(win){
+  if(racerg.ended) return; racerg.ended=true;
+  showResult({icon: win?"🏁":"💥", title: win?"甩在后面了":"撞车了", sub: win?"这一路超了不少车":"躲开车流再来一局",
+    rows:[["躲过障碍", racerg.dodged+" 辆"],["金币", racerg.score]],
+    stars: win ? (racerg.hp>=3?3:2) : 0, again:()=>startGame("racer")});
+}
+function racerUpdate(dt){
+  const ctx=API.ctx, W=API.W, H=API.H;
+  const py=H-Math.max(96,H*0.16);
+  const diff=Math.min(1, racerg.t/40);
+  if(!racerg.ended){
+    racerg.t+=dt;
+    racerg.inv=Math.max(0, racerg.inv-dt);
+    // 换道
+    if(gs.keys.ArrowLeft||gs.keys.KeyA) racerg.lane=Math.max(0, racerg.lane-1);
+    if(gs.keys.ArrowRight||gs.keys.KeyD) racerg.lane=Math.min(2, racerg.lane+1);
+    const tx=racerLaneX(racerg.lane);
+    racerg.x += (tx-racerg.x)*Math.min(1, dt*12);
+    // 障碍生成
+    racerg.spawn-=dt;
+    if(racerg.spawn<=0){
+      racerg.spawn=lerp(0.95, 0.42, diff)+rnd(-0.05,0.06);
+      racerg.rows.push({lane:Math.floor(rnd(0,3)), y:-50, vy:rnd(230,290)+diff*180,
+        kind:Math.random()<0.5?"🚧":"🚙"});
+    }
+    racerg.coinSpawn-=dt;
+    if(racerg.coinSpawn<=0){
+      racerg.coinSpawn=rnd(1.0,1.9);
+      racerg.coins.push({lane:Math.floor(rnd(0,3)), y:-30, vy:rnd(170,230)});
+    }
+    for(let i=racerg.rows.length-1;i>=0;i--){
+      const b=racerg.rows[i]; b.y+=b.vy*dt;
+      if(b.y>H+50){ racerg.rows.splice(i,1); racerg.dodged++; continue; }
+      if(racerg.inv<=0 && b.lane===racerg.lane && Math.abs(b.y-(py-30))<40){
+        racerg.hp--; racerg.inv=1.1; sfx(150,.2,"sawtooth",.06,-80);
+        API.cv.style.transform="translate(0,6px)"; setTimeout(()=>API.cv.style.transform="",90);
+        racerg.rows.splice(i,1);
+        if(racerg.hp<=0){ racerEnd(false); return; }
+      }
+    }
+    for(let i=racerg.coins.length-1;i>=0;i--){
+      const c=racerg.coins[i]; c.y+=c.vy*dt;
+      if(c.y>H+40){ racerg.coins.splice(i,1); continue; }
+      if(c.lane===racerg.lane && Math.abs(c.y-(py-30))<36){
+        racerg.coins.splice(i,1); racerg.score+=3; sfx(880,.08,"square",.04,120);
+      }
+    }
+    if(racerg.dodged>=lvGoalOf("racer", gs.lv||1)) racerEnd(true);
+  }
+  g2Bg(ctx, W, H, "#101826", "#243b55");
+  // 车道线
+  ctx.strokeStyle="rgba(255,255,255,.14)"; ctx.lineWidth=2;
+  for(let l=1;l<3;l++){ const x=W*(l/3); ctx.beginPath(); ctx.moveTo(x,60); ctx.lineTo(x,H); ctx.stroke(); }
+  racerg.rows.forEach(b=>{ g2Emoji(ctx, b.kind, racerLaneX(b.lane), b.y, 44); });
+  racerg.coins.forEach(c=>{ g2Emoji(ctx, "🪙", racerLaneX(c.lane), c.y, 34); });
+  // 车
+  const blink=racerg.inv>0 && Math.floor(racerg.t*12)%2===0;
+  if(!blink) g2Emoji(ctx, "🥕", racerg.x, py-30, 52);
+  g2Txt(ctx, "躲过 " + racerg.dodged, 26, 36, 20, "#ffe9c7", "left");
+  g2Txt(ctx, "❤️".repeat(Math.max(0,racerg.hp)), W-26, 36, 18, "#fff", "right");
+}
+
+/* ---------- 萝卜消消乐（2D 三消） ---------- */
+const M3_IC=["🥕","🍅","🫑","🍄","🌽"];
+const m3g={grid:[],sel:-1,score:0,moves:20,ended:false,lock:0};
+function m3Layout(){
+  const W=API.W, H=API.H, n=6;
+  const cw=Math.min(70,(W-36)/n), ch=Math.min(70,(H-180)/n);
+  return {n,cw,ch,ox:(W-n*cw)/2, oy:(H-n*ch)/2+12};
+}
+function m3Rand(){ return M3_IC[Math.floor(Math.random()*M3_IC.length)]; }
+function m3Matches(g){
+  const n=g.length, mk=Array.from({length:n},()=>Array(n).fill(false));
+  for(let r=0;r<n;r++){ let c=0; while(c<n){ let e=g[r][c], k=c; while(k<n && g[r][k]===e) k++; if(k-c>=3) for(let t=c;t<k;t++) mk[r][t]=true; c=k; } }
+  for(let c=0;c<n;c++){ let r=0; while(r<n){ let e=g[r][c], k=r; while(k<n && g[k][c]===e) k++; if(k-r>=3) for(let t=r;t<k;t++) mk[t][c]=true; r=k; } }
+  return mk;
+}
+function m3Drop(){
+  const n=m3g.grid.length;
+  for(let c=0;c<n;c++){
+    let write=n-1;
+    for(let r=n-1;r>=0;r--){
+      if(m3g.grid[r][c]!=null){ m3g.grid[write][c]=m3g.grid[r][c]; write--; }
+    }
+    for(let r=write;r>=0;r--) m3g.grid[r][c]=m3Rand();
+  }
+}
+function m3Resolve(){
+  let guard=0;
+  while(guard++<8){
+    const mk=m3Matches(m3g.grid); let any=false, cnt=0;
+    for(let r=0;r<6;r++) for(let c=0;c<6;c++) if(mk[r][c]){ any=true; cnt++; m3g.grid[r][c]=null; }
+    if(!any) break;
+    m3g.score+=cnt*10; m3Drop();
+  }
+}
+function m3Start(){
+  API.resize();
+  m3g.grid=Array.from({length:6},()=>Array.from({length:6},()=>m3Rand()));
+  let guard=0; while(m3Matches(m3g.grid).some(row=>row.some(v=>v)) && guard++<20) m3g.grid=Array.from({length:6},()=>Array.from({length:6},()=>m3Rand()));
+  m3g.sel=-1; m3g.score=0; m3g.moves=20; m3g.ended=false; m3g.lock=0;
+}
+function m3End(win){
+  if(m3g.ended) return; m3g.ended=true;
+  showResult({icon: win?"🍬":"⏳", title: win?"消得漂亮":"步数用完了", sub: win?"这一屏全被你串起来了":"再攒几串三连",
+    rows:[["得分", m3g.score],["剩余步数", Math.max(0,m3g.moves)]],
+    stars: win ? (m3g.score>=lvGoalOf("match3",gs.lv||1)*1.5?3:2) : 0, again:()=>startGame("match3")});
+}
+function m3Click(px,py){
+  if(m3g.ended || m3g.lock>0) return;
+  const L=m3Layout();
+  const c=Math.floor((px-L.ox)/L.cw), r=Math.floor((py-L.oy)/L.ch);
+  if(c<0||r<0||c>=6||r>=6) return;
+  const idx=r*6+c;
+  if(m3g.sel<0){ m3g.sel=idx; sfx(560,.05,"triangle",.03,60); return; }
+  if(m3g.sel===idx){ m3g.sel=-1; return; }
+  const sr=Math.floor(m3g.sel/6), sc=m3g.sel%6;
+  if(Math.abs(sr-r)+Math.abs(sc-c)!==1){ m3g.sel=idx; return; }
+  // 交换
+  const t=m3g.grid[sr][sc]; m3g.grid[sr][sc]=m3g.grid[r][c]; m3g.grid[r][c]=t;
+  const mk=m3Matches(m3g.grid);
+  if(mk.some(row=>row.some(v=>v))){
+    m3Resolve(); m3g.moves--; sfx(880,.1,"square",.04,140);
+    if(m3g.score>=lvGoalOf("match3",gs.lv||1)) m3End(true);
+    else if(m3g.moves<=0) m3End(false);
+  }else{
+    // 换回
+    const t2=m3g.grid[sr][sc]; m3g.grid[sr][sc]=m3g.grid[r][c]; m3g.grid[r][c]=t2;
+    sfx(220,.08,"sawtooth",.03,-40);
+  }
+  m3g.sel=-1;
+}
+function m3Update(dt){
+  const ctx=API.ctx, W=API.W, H=API.H, L=m3Layout();
+  m3g.lock=Math.max(0, m3g.lock-dt);
+  g2Bg(ctx, W, H, "#2a1635", "#4a2557");
+  for(let r=0;r<6;r++) for(let c=0;c<6;c++){
+    const x=L.ox+c*L.cw, y=L.oy+r*L.ch, w=L.cw-10, h=L.ch-10;
+    const idx=r*6+c, sel=m3g.sel===idx;
+    ctx.fillStyle=sel?"rgba(255,209,102,.28)":"rgba(255,255,255,.08)";
+    g2RR(ctx, x+5, y+5, w, h, 12); ctx.fill();
+    if(sel){ ctx.strokeStyle="#ffd166"; ctx.lineWidth=2.4; g2RR(ctx, x+5, y+5, w, h, 12); ctx.stroke(); }
+    g2Emoji(ctx, m3g.grid[r][c], x+5+w/2, y+5+h/2, Math.min(w,h)*0.55);
+  }
+  g2Txt(ctx, "得分 " + m3g.score, 26, 36, 20, "#ffe9c7", "left");
+  g2Txt(ctx, "步数 " + Math.max(0,m3g.moves), W-26, 36, 20, "#e9dcff", "right");
+}
+
 /* ---------- 5. 打地鼠 ---------- */
 const moleg = {holes:[], score:0, hp:3, t:50, ended:false, spawn:0};
 function moleStart(){
@@ -6458,7 +6644,7 @@ function stompUpdate(dt){
 }
 
 /* ======================= 3D 小游戏 ======================= */
-const VX = {mode:"", t:0, coins:[], boxes:[], goals:[], foe:null, hp:3, ended:false,
+const VX = {mode:"", t:0, coins:[], boxes:[], goals:[], foe:null, barriers:[], hp:3, ended:false,
   startX:8, startZ:13, score:0, lapA:0, laps:0, meta:{}, hitCd:0, star:null, flag:null};
 
 function vxBlank(h){
@@ -6619,7 +6805,7 @@ function vxRunBuild(lv){
 function vxStart(id){
   API.resize();
   VX.mode = id; VX.t = 0; VX.ended = false; VX.hitCd = 0; VX.coins = [];
-  VX.boxes = []; VX.goals = []; VX.foe = null; VX.score = 0; VX.lapA = 0; VX.laps = 0;
+  VX.boxes = []; VX.goals = []; VX.foe = null; VX.barriers = []; VX.score = 0; VX.lapA = 0; VX.laps = 0;
   VX.star = null; VX.flag = null;
 
   ND.map = vxBlank(0); ND.houses = []; ND.trees = []; ND.waterC = null;
@@ -6716,6 +6902,17 @@ function vxStart(id){
     for(let z = 5; z < 11; z++) for(let x = 5; x < 11; x++) m[z][x] = 0;
     ND.px = 8; ND.pz = 13; ND.py = 1;
     VX.startX = 8; VX.startZ = 13;
+  }
+  if(id === "vxride"){
+    const m = ND.map;
+    for(let z = 1; z < 15; z++) for(let x = 1; x < 15; x++) m[z][x] = 0;
+    for(let z = 2; z <= 13; z++){ m[z][7] = 1; m[z][8] = 1; }
+    ND.px = 7.5; ND.pz = 13; ND.py = 1;
+    VX.startX = 7.5; VX.startZ = 13;
+    VX.flag = {x:7.5, z:2.4, y:1};
+    [[10,7.5,1],[7,8.0,-1],[4,7.5,1]].forEach(([z,x,d])=>{
+      VX.barriers.push({x, z, dir:d, range:1.1, y:1});
+    });
   }
 
   renderHeartsBox(VX.hp, cfg.hp || 1);
@@ -6869,6 +7066,16 @@ function vxUpdate(dt){
         if(VX.laps >= 3) vxEnd(true);
       }
     }
+    if(VX.mode === "vxride"){
+      VX.barriers.forEach(b=>{
+        b.x += b.dir * 1.5 * dt;
+        if(b.x < 7.0){ b.x = 7.0; b.dir = 1; }
+        if(b.x > 8.6){ b.x = 8.6; b.dir = -1; }
+        if(Math.hypot(ND.px - b.x, ND.pz - b.z) < 1.0) vxHurt(1);
+      });
+      const f = VX.flag;
+      if(f && ND.pz < 3.2 && Math.abs(ND.px - f.x) < 1.6) vxEnd(true);
+    }
     if(cfg.t && VX.t >= cfg.t) vxEnd(!!(VX.mode === "vxdodge" || VX.mode === "vxchase" || VX.mode === "vxlava"));
     $("#timeVal").textContent = Math.max(0, cfg.t - VX.t).toFixed(1);
   }
@@ -6935,6 +7142,17 @@ function vxEntities(){
   if(VX.mode === "vxrace"){
     g2Txt(ctx, "圈数 " + VX.laps + " / 3", ND.W - 22, 40, 20, "#d6f0ff", "right");
   }
+  if(VX.mode === "vxride"){
+    if(VX.flag) vxIcon("🚩", VX.flag.x, VX.flag.y + 1.2, VX.flag.z, 1.2);
+    VX.barriers.forEach(b=>{
+      const p = vxProj(b.x, 1.4, b.z);
+      if(!p) return;
+      const s = Math.max(16, Math.min(60, 0.62 * ND.F / p.d));
+      ctx.fillStyle = "rgba(255,107,53,.92)";
+      g2RR(ctx, p.x-s/2, p.y-s/2, s, s, s*0.16); ctx.fill();
+      ctx.strokeStyle = "rgba(80,20,0,.4)"; ctx.lineWidth = 2; ctx.stroke();
+    });
+  }
   if(VX.mode === "vxlava"){
     g2Txt(ctx, "岩浆 " + ND.water.toFixed(1) + "m", ND.W - 22, 40, 20, "#ffb08a", "right");
   }
@@ -6952,7 +7170,8 @@ const VX_META = {
   vxpush:  {e:"📦", name:"推箱子",       t:120, hp:0, win:"三个箱子全归位", lose:"没推完"},
   vxtower: {e:"🗼", name:"螺旋塔",       t:90, hp:3, win:"登顶成功", lose:"从塔上掉了"},
   vxdodge: {e:"☄️", name:"落石区",       t:50, hp:3, win:"石头没砸到你", lose:"被石头砸中"},
-  vxrace:  {e:"🏁", name:"绕圈竞速",     t:120, hp:0, win:"三圈跑完", lose:"圈数不够"}
+  vxrace:  {e:"🏁", name:"绕圈竞速",     t:120, hp:0, win:"三圈跑完", lose:"圈数不够"},
+  vxride:  {e:"🛶", name:"漂流赛道",     t:70, hp:3, win:"冲到对岸旗帜", lose:"被路障撞下赛道"}
 };
 /* ======================= 11. 结算 ======================= */
 
@@ -6990,9 +7209,11 @@ const LVCFG = {
   beam:  {u:"秒", label:"坚持时间", get:()=>beamg.t, goal:lv=>Math.min(60, 8+(lv-1)*1.8), win:()=>beamEnd(true)},
   drone: {u:"单", label:"送达订单", get:()=>droneg.cur, goal:lv=>Math.min(3, 1+Math.floor((lv-1)/10)), win:()=>droneEnd(true)},
   pong:  {cap:1, u:"分", label:"先到分数", get:()=>pongg.ps, goal:lv=>Math.min(14, 1+Math.ceil((lv-1)*13/29)), win:()=>pongEnd(true)},
-  stomp: {u:"只", label:"踩掉怪物", get:()=>stompg.score, goal:lv=>4+Math.round((lv-1)*1.5), win:()=>stompEnd(true)}
+  stomp: {u:"只", label:"踩掉怪物", get:()=>stompg.score, goal:lv=>4+Math.round((lv-1)*1.5), win:()=>stompEnd(true)},
+  racer: {u:"辆", label:"躲过障碍", get:()=>racerg.dodged, goal:lv=>6+(lv-1)*2, win:()=>racerEnd(true)},
+  match3:{u:"分", label:"拿到分数", get:()=>m3g.score, goal:lv=>60+(lv-1)*30, win:()=>m3End(true)}
 };
-["vxrun","vxcoin","vxlava","vxmaze","vxjump","vxchase","vxpush","vxtower","vxdodge","vxrace"].forEach(id=>{
+["vxrun","vxcoin","vxlava","vxmaze","vxjump","vxchase","vxpush","vxtower","vxdodge","vxrace","vxride"].forEach(id=>{
   LVCFG[id] = {
     u:"秒", label:"通关用时", mode:"time",
     get:()=>VX.t,
@@ -8349,6 +8570,7 @@ function init(){
     const p = g2Point(e);
     if(gs.id === "mem") memClick(p.x, p.y);
     else if(gs.id === "mole") moleClick(p.x, p.y);
+    else if(gs.id === "match3") m3Click(p.x, p.y);
     else if(gs.id === "flap") flapTap();
   });
   API.cv.addEventListener("pointermove", e=>{
