@@ -3087,7 +3087,7 @@ setTimeout(handleDeepLink, 760);
 const gs = {
   id: null, raf: 0, last: 0, keys: {}, running: false,
   paused: false, chatTimer: null, typing: false,
-  lv: 1, lvT: 0, lvDone: false, lvSkip: false, lvBase: 0, resolved: false
+  lv: 1, lvT: 0, lvDone: false, lvSkip: false, lvBase: 0, resolved: false, winTimer: null
 };
 
 const HUD_CFG = {
@@ -3148,6 +3148,7 @@ function startGame(id){
   const g = GAMES.find(x=>x.id===id);
   if(!g || !g.playable) return;
   currentGame = g;
+  clearWinTimer();
   gs.id = id; gs.paused = false; gs.keys = {};
   gs.lv = lvOf(id); gs.lvT = 0; gs.lvDone = false; gs.lvSkip = false; gs.lvBase = 0; gs.resolved = false;
 
@@ -3221,6 +3222,7 @@ function startGame(id){
 }
 
 function exitGame(){
+  clearWinTimer();
   gs.running = false;
   gs.paused = false;
   gs.typing = false;
@@ -3297,6 +3299,7 @@ function togglePause(force){
 
 function restartGame(){
   if(!gs.id) return;
+  clearWinTimer();
   gs.resolved = false;
   togglePause(false);
   $("#overlay").classList.add("hidden");
@@ -7272,6 +7275,9 @@ function refreshLvHud(){
   el.innerHTML = `🎯 <b>第 ${lv}/${LV_MAX} 关</b> <i>· ${nm}</i> <i>· ${compact}</i>`;
   el.title = lvTargetText(id, lv) + "（当前 " + lvNum(cur) + "）";
 }
+function clearWinTimer(){
+  if(gs.winTimer){ clearTimeout(gs.winTimer); gs.winTimer = null; }
+}
 function lvTick(dt){
   if(!gs.running || gs.paused || !gs.id) return;
   const C = LVCFG[gs.id];
@@ -7283,7 +7289,11 @@ function lvTick(dt){
   if(gs.lvDone || gs.lvSkip || C.mode === "time") return;
   if(lvCurOf(gs.id) >= lvGoalOf(gs.id, gs.lv || 1)){
     gs.lvSkip = true;
-    setTimeout(()=>{
+    const id = gs.id;
+    gs.winTimer = setTimeout(()=>{
+      gs.winTimer = null;
+      // 旧局已被新开/退出：句柄对应的局已不在，直接丢弃，别在新局弹结算卡
+      if(!gs.running || gs.id !== id) return;
       gs.lvSkip = false;
       gs.lvDone = true;
       try{ C.win(); }catch(e){ console.error(e); }
